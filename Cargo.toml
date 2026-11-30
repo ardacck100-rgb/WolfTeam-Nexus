@@ -1,0 +1,60 @@
+[package]
+name = "wolfteam-nexus"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "WolfTeam Nexus — oyuncular için hızlı, hafif ve native masaüstü yardımcı uygulaması"
+license = "MIT"
+repository = "https://github.com/ardacck100-rgb/WolfTeam-Nexus"
+readme = "README.md"
+keywords = ["wolfteam", "gaming", "companion", "egui", "aim-trainer"]
+categories = ["games", "gui"]
+
+[dependencies]
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow", "wayland", "x11", "persistence"] }
+egui = { version = "0.37", features = ["monochrome_emoji_fonts"] }
+egui_plot = "0.38"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "fs"] }
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "sqlite", "macros", "migrate", "chrono", "json"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "gzip"] }
+rss = { version = "2", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+directories = "6"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+rand = "0.9"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+opt-level = 3
+panic = "abort"
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+cast_precision_loss = "allow"
+cast_possible_truncation = "allow"
+cast_sign_loss = "allow"
+cast_possible_wrap = "allow"
+too_many_lines = "allow"

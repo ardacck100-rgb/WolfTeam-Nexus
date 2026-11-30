@@ -1,0 +1,336 @@
+{
+  "meta": {
+    "verified": false,
+    "revision": 1,
+    "note": "Örnek veri: değerler topluluk tarafından oyunla karşılaştırılıp doğrulanmayı bekliyor. Düzeltmek için assets/data altındaki JSON dosyalarını güncelleyin veya veri klasörünüzdeki catalog/ dizinine kendi dosyanızı koyun."
+  },
+  "items": [
+    {
+      "id": "ak47",
+      "name": "AK-47",
+      "category": "assault_rifle",
+      "damage": 36,
+      "fire_rate": 600,
+      "magazine": 30,
+      "range": 70,
+      "recoil": 72,
+      "accuracy": 62,
+      "pros": [
+        "Yüksek hasar",
+        "Orta-uzak mesafede etkili"
+      ],
+      "cons": [
+        "Sert geri tepme",
+        "Uzun seride sapma"
+      ],
+      "description": "Güçlü ve güvenilir saldırı tüfeği; kısa seri atışlarla en iyi sonucu verir."
+    },
+    {
+      "id": "m4a1",
+      "name": "M4A1",
+      "category": "assault_rifle",
+      "damage": 32,
+      "fire_rate": 700,
+      "magazine": 30,
+      "range": 68,
+      "recoil": 50,
+      "accuracy": 72,
+      "pros": [
+        "Kontrollü geri tepme",
+        "Dengeli performans"
+      ],
+      "cons": [
+        "AK-47'ye göre düşük hasar"
+      ],
+      "description": "Her mesafede dengeli, yeni başlayanlar için ideal tüfek."
+    },
+    {
+      "id": "famas",
+      "name": "FAMAS",
+      "category": "assault_rifle",
+      "damage": 30,
+      "fire_rate": 850,
+      "magazine": 25,
+      "range": 60,
+      "recoil": 58,
+      "accuracy": 66,
+      "pros": [
+        "Çok yüksek atış hızı"
+      ],
+      "cons": [
+        "Küçük şarjör",
+        "Hızlı mermi tüketimi"
+      ],
+      "description": "Yakın-orta mesafede baskı kurmak için hızlı tüfek."
+    },
+    {
+      "id": "scar_h",
+      "name": "SCAR-H",
+      "category": "assault_rifle",
+      "damage": 40,
+      "fire_rate": 550,
+      "magazine": 20,
+      "range": 74,
+      "recoil": 68,
+      "accuracy": 70,
+      "pros": [
+        "Yüksek tek atış hasarı",
+        "İyi menzil"
+      ],
+      "cons": [
+        "Küçük şarjör",
+        "Yavaş atış"
+      ],
+      "description": "Ağır kalibreli, isabetli oyuncuları ödüllendiren tüfek."
+    },
+    {
+      "id": "mp5",
+      "name": "MP5",
+      "category": "smg",
+      "damage": 25,
+      "fire_rate": 800,
+      "magazine": 30,
+      "range": 40,
+      "recoil": 30,
+      "accuracy": 70,
+      "pros": [
+        "Çok düşük geri tepme",
+        "Hızlı hareket"
+      ],
+      "cons": [
+        "Uzak mesafede zayıf"
+      ],
+      "description": "Yakın dövüş ve hızlı rotasyonlar için klasik SMG."
+    },
+    {
+      "id": "p90",
+      "name": "P90",
+      "category": "smg",
+      "damage": 22,
+      "fire_rate": 900,
+      "magazine": 50,
+      "range": 38,
+      "recoil": 35,
+      "accuracy": 62,
+      "pros": [
+        "Geniş şarjör",
+        "Yüksek atış hızı"
+      ],
+      "cons": [
+        "Düşük mermi hasarı",
+        "Menzil kısa"
+      ],
+      "description": "Uzun süre ateş edebilen, koridor savaşlarının kralı."
+    },
+    {
+      "id": "ump45",
+      "name": "UMP45",
+      "category": "smg",
+      "damage": 30,
+      "fire_rate": 650,
+      "magazine": 25,
+      "range": 45,
+      "recoil": 40,
+      "accuracy": 66,
+      "pros": [
+        "SMG'ye göre yüksek hasar"
+      ],
+      "cons": [
+        "Yavaş atış hızı"
+      ],
+      "description": "Hasar ve kontrol arasında dengeli SMG."
+    },
+    {
+      "id": "awm",
+      "name": "AWM",
+      "category": "sniper",
+      "damage": 115,
+      "fire_rate": 40,
+      "magazine": 5,
+      "range": 98,
+      "recoil": 90,
+      "accuracy": 95,
+      "pros": [
+        "Gövdeye tek atış potansiyeli",
+        "Çok uzun menzil"
+      ],
+      "cons": [
+        "Çok yavaş atış",
+        "Yakın mesafede risk"
+      ],
+      "description": "Açık haritalarda alan kontrolü için ağır keskin nişancı tüfeği."
+    },
+    {
+      "id": "barrett",
+      "name": "Barrett M82",
+      "category": "sniper",
+      "damage": 105,
+      "fire_rate": 60,
+      "magazine": 10,
+      "range": 95,
+      "recoil": 85,
+      "accuracy": 90,
+      "pros": [
+        "Yarı otomatik",
+        "Geniş şarjör"
+      ],
+      "cons": [
+        "Ağır geri tepme"
+      ],
+      "description": "İkinci atışı hızlı alabilen yarı otomatik keskin nişancı tüfeği."
+    },
+    {
+      "id": "dragunov",
+      "name": "Dragunov SVD",
+      "category": "sniper",
+      "damage": 80,
+      "fire_rate": 90,
+      "magazine": 10,
+      "range": 88,
+      "recoil": 70,
+      "accuracy": 85,
+      "pros": [
+        "Hızlı takip atışı",
+        "Dengeli"
+      ],
+      "cons": [
+        "Tek atış öldürmesi zor"
+      ],
+      "description": "Agresif keskin nişancılar için çevik tüfek."
+    },
+    {
+      "id": "spas12",
+      "name": "SPAS-12",
+      "category": "shotgun",
+      "damage": 120,
+      "fire_rate": 70,
+      "magazine": 8,
+      "range": 15,
+      "recoil": 80,
+      "accuracy": 40,
+      "pros": [
+        "Yakında yıkıcı hasar"
+      ],
+      "cons": [
+        "Çok kısa menzil",
+        "Yavaş doldurma"
+      ],
+      "description": "Dar alanları temizlemek için pompalı av tüfeği."
+    },
+    {
+      "id": "aa12",
+      "name": "AA-12",
+      "category": "shotgun",
+      "damage": 90,
+      "fire_rate": 300,
+      "magazine": 20,
+      "range": 18,
+      "recoil": 75,
+      "accuracy": 38,
+      "pros": [
+        "Otomatik atış"
+      ],
+      "cons": [
+        "Hızlı mermi tüketimi",
+        "Kısa menzil"
+      ],
+      "description": "Otomatik pompalı; yakın baskın için."
+    },
+    {
+      "id": "m249",
+      "name": "M249",
+      "category": "machine_gun",
+      "damage": 34,
+      "fire_rate": 750,
+      "magazine": 100,
+      "range": 65,
+      "recoil": 78,
+      "accuracy": 55,
+      "pros": [
+        "Çok geniş şarjör",
+        "Bastırma ateşi"
+      ],
+      "cons": [
+        "Yavaş hareket",
+        "Uzun doldurma"
+      ],
+      "description": "Bölge savunması ve bastırma ateşi için hafif makineli tüfek."
+    },
+    {
+      "id": "deagle",
+      "name": "Desert Eagle",
+      "category": "pistol",
+      "damage": 55,
+      "fire_rate": 250,
+      "magazine": 7,
+      "range": 45,
+      "recoil": 70,
+      "accuracy": 70,
+      "pros": [
+        "Tabanca için çok yüksek hasar"
+      ],
+      "cons": [
+        "Küçük şarjör",
+        "Sert geri tepme"
+      ],
+      "description": "İsabetli oyuncular için güçlü yedek silah."
+    },
+    {
+      "id": "glock",
+      "name": "Glock 18",
+      "category": "pistol",
+      "damage": 22,
+      "fire_rate": 900,
+      "magazine": 20,
+      "range": 30,
+      "recoil": 35,
+      "accuracy": 60,
+      "pros": [
+        "Otomatik atış modu",
+        "Hızlı çekme"
+      ],
+      "cons": [
+        "Düşük hasar"
+      ],
+      "description": "Acil durumlar için hızlı yedek tabanca."
+    },
+    {
+      "id": "knife",
+      "name": "Bıçak",
+      "category": "melee",
+      "damage": 50,
+      "fire_rate": 120,
+      "magazine": 1,
+      "range": 2,
+      "recoil": 0,
+      "accuracy": 100,
+      "pros": [
+        "Sessiz",
+        "Mermi gerektirmez"
+      ],
+      "cons": [
+        "Temas mesafesi gerekir"
+      ],
+      "description": "Son çare ve sürpriz saldırılar için."
+    },
+    {
+      "id": "frag",
+      "name": "El Bombası",
+      "category": "throwable",
+      "damage": 100,
+      "fire_rate": 30,
+      "magazine": 1,
+      "range": 30,
+      "recoil": 0,
+      "accuracy": 50,
+      "pros": [
+        "Alan hasarı",
+        "Siperden çıkarma"
+      ],
+      "cons": [
+        "Gecikmeli patlama"
+      ],
+      "description": "Sipere saklanan rakipleri dışarı çıkarmak için."
+    }
+  ]
+}

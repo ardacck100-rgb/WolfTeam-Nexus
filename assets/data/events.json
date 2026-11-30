@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "verified": false,
+    "revision": 1,
+    "note": "Örnek veri: değerler topluluk tarafından oyunla karşılaştırılıp doğrulanmayı bekliyor. Düzeltmek için assets/data altındaki JSON dosyalarını güncelleyin veya veri klasörünüzdeki catalog/ dizinine kendi dosyanızı koyun."
+  },
+  "items": [
+    {
+      "id": "sample_double_xp",
+      "title": "Örnek Etkinlik: Hafta Sonu Çift XP",
+      "description": "Takvimin nasıl göründüğünü gösteren örnek kayıt. Gerçek etkinlikler events.json ile eklenir.",
+      "starts_on": "2026-12-05",
+      "ends_on": "2026-12-07"
+    },
+    {
+      "id": "sample_new_year",
+      "title": "Örnek Etkinlik: Yılbaşı Turnuvası",
+      "description": "Örnek kayıt.",
+      "starts_on": "2026-12-26",
+      "ends_on": "2027-01-04"
+    }
+  ]
+}

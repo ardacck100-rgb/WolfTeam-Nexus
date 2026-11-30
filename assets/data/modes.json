@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "verified": false,
+    "revision": 1,
+    "note": "Örnek veri: değerler topluluk tarafından oyunla karşılaştırılıp doğrulanmayı bekliyor. Düzeltmek için assets/data altındaki JSON dosyalarını güncelleyin veya veri klasörünüzdeki catalog/ dizinine kendi dosyanızı koyun."
+  },
+  "items": [
+    {
+      "id": "tdm",
+      "name": "Takım Ölüm Maçı",
+      "rules": [
+        "İki takım karşı karşıya gelir.",
+        "Ölen oyuncu yeniden doğar."
+      ],
+      "win_condition": "Hedef skora ilk ulaşan veya süre sonunda önde olan takım kazanır.",
+      "tactics": [
+        "Takım halinde hareket edin.",
+        "Kritik noktaları kontrol edin."
+      ],
+      "recommended_equipment": [
+        "m4a1",
+        "ak47",
+        "mp5"
+      ]
+    },
+    {
+      "id": "ffa",
+      "name": "Herkes Tek",
+      "rules": [
+        "Takım yoktur, herkes herkese karşıdır."
+      ],
+      "win_condition": "En çok öldürmeyi yapan oyuncu kazanır.",
+      "tactics": [
+        "Çatışma bitince hemen konum değiştirin.",
+        "Üçüncü taraf saldırılarına dikkat edin."
+      ],
+      "recommended_equipment": [
+        "mp5",
+        "p90",
+        "deagle"
+      ]
+    },
+    {
+      "id": "bomb",
+      "name": "Bomba Görevi",
+      "rules": [
+        "Saldıran takım bombayı kurar, savunan takım önlemeye çalışır.",
+        "Rauntlarda yeniden doğma yoktur."
+      ],
+      "win_condition": "Bombayı patlatan ya da etkisiz hale getiren / rakip takımı yok eden taraf raundu kazanır.",
+      "tactics": [
+        "Bilgi toplamadan bölgeye girmeyin.",
+        "Savunmada çapraz ateş kurun."
+      ],
+      "recommended_equipment": [
+        "ak47",
+        "awm",
+        "frag"
+      ]
+    },
+    {
+      "id": "ctf",
+      "name": "Bayrak Kapmaca",
+      "rules": [
+        "Rakip bayrağı alıp kendi üssünüze getirin."
+      ],
+      "win_condition": "Belirlenen sayıda bayrak getiren takım kazanır.",
+      "tactics": [
+        "Hızlı oyuncular bayrak taşısın.",
+        "Üssü boş bırakmayın."
+      ],
+      "recommended_equipment": [
+        "famas",
+        "m249",
+        "mp5"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "verified": false,
+    "revision": 1,
+    "note": "Örnek veri: değerler topluluk tarafından oyunla karşılaştırılıp doğrulanmayı bekliyor. Düzeltmek için assets/data altındaki JSON dosyalarını güncelleyin veya veri klasörünüzdeki catalog/ dizinine kendi dosyanızı koyun."
+  },
+  "items": [
+    {
+      "id": "hunter",
+      "name": "Avcı Kurt",
+      "traits": [
+        "Dengeli hız",
+        "Orta dayanıklılık"
+      ],
+      "advantages": [
+        "Her haritaya uyum",
+        "Öğrenmesi kolay"
+      ],
+      "disadvantages": [
+        "Belirgin bir üstünlüğü yok"
+      ],
+      "playstyle": "Dengeli / çok yönlü"
+    },
+    {
+      "id": "tank",
+      "name": "Zırhlı Kurt",
+      "traits": [
+        "Yüksek can",
+        "Yavaş hareket"
+      ],
+      "advantages": [
+        "Hasara dayanıklı",
+        "Hedef bölgeyi tutmakta iyi"
+      ],
+      "disadvantages": [
+        "Yavaş",
+        "Kaçması zor"
+      ],
+      "playstyle": "Ön saflar / bölge savunması"
+    },
+    {
+      "id": "shadow",
+      "name": "Gölge Kurt",
+      "traits": [
+        "Düşük görünürlük",
+        "Hızlı saldırı"
+      ],
+      "advantages": [
+        "Pusu ve arkadan saldırı"
+      ],
+      "disadvantages": [
+        "Düşük can"
+      ],
+      "playstyle": "Sızma / suikast"
+    },
+    {
+      "id": "swift",
+      "name": "Çevik Kurt",
+      "traits": [
+        "Çok yüksek hız",
+        "Yüksek zıplama"
+      ],
+      "advantages": [
+        "Hızlı rotasyon",
+        "Keskin nişancıları rahatsız etme"
+      ],
+      "disadvantages": [
+        "Kısa süreli dayanıklılık"
+      ],
+      "playstyle": "Agresif / hareketli"
+    }
+  ]
+}

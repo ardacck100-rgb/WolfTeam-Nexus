@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "verified": false,
+    "revision": 1,
+    "note": "Örnek veri: değerler topluluk tarafından oyunla karşılaştırılıp doğrulanmayı bekliyor. Düzeltmek için assets/data altındaki JSON dosyalarını güncelleyin veya veri klasörünüzdeki catalog/ dizinine kendi dosyanızı koyun."
+  },
+  "items": [
+    {
+      "version": "örnek-1",
+      "date": "2026-11-20",
+      "highlights": [
+        "Bu bir örnek yama notudur.",
+        "Gerçek yama notları patch_notes.json dosyasıyla eklenir."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "verified": false,
+    "revision": 1,
+    "note": "Örnek veri: değerler topluluk tarafından oyunla karşılaştırılıp doğrulanmayı bekliyor. Düzeltmek için assets/data altındaki JSON dosyalarını güncelleyin veya veri klasörünüzdeki catalog/ dizinine kendi dosyanızı koyun."
+  },
+  "items": [
+    {
+      "id": "assault",
+      "name": "Taarruz Uzmanı",
+      "abilities": [
+        "Hızlı yeniden doldurma"
+      ],
+      "advantages": [
+        "Saldırı tüfeklerinde verim"
+      ]
+    },
+    {
+      "id": "recon",
+      "name": "Keşif Uzmanı",
+      "abilities": [
+        "Uzun mesafe görüşü"
+      ],
+      "advantages": [
+        "Keskin nişancı tüfeklerinde verim"
+      ]
+    },
+    {
+      "id": "support",
+      "name": "Destek Uzmanı",
+      "abilities": [
+        "Ekstra mühimmat"
+      ],
+      "advantages": [
+        "Uzun çatışmalarda dayanıklılık"
+      ]
+    }
+  ]
+}

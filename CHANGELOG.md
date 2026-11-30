@@ -1,0 +1,36 @@
+# Changelog
+
+Biçim [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) standardını,
+sürümleme [SemVer](https://semver.org/lang/tr/) kurallarını izler.
+
+## [0.1.0] — 2026-11-30
+
+İlk sürüm: uygulamanın temeli ve çevrimdışı çalışan tüm çekirdek modüller.
+
+### Eklendi
+- **Uygulama kabuğu:** egui/eframe tabanlı native arayüz, kenar çubuğu
+  navigasyonu, fade + slide sayfa geçişleri, animasyonlu hover efektleri,
+  bildirim (toast) sistemi, Ctrl+1…7 ve Ctrl+K kısayolları.
+- **Dashboard:** K/D, headshot, kazanma oranı, son aim skoru, son maç,
+  haftalık gelişim grafiği, son haberler, etkinlikler, son güncelleme.
+- **WolfTeam Companion:** silah veritabanı (arama, kategori filtresi,
+  sıralama, favoriler, karşılaştırma modu), haritalar, kurtlar, karakterler,
+  oyun modları, RSS haberleri (SQLite önbellekli), etkinlik takvimi, yama notları.
+  Katalog JSON tabanlıdır ve kullanıcı veri klasöründen geçersiz kılınabilir.
+- **Aim Trainer:** Reaction, Flick, Tracking, Precision, Speed, Endless ve
+  Custom modları; skor, kombo, isabet, tepki süresi, kişisel rekor; haftalık /
+  aylık gelişim grafikleri ve en iyi skorlar.
+- **Stats:** doğrulamalı manuel maç girişi, K/D, HS%, ortalamalar, kazanma
+  oranı, toplam süre, en çok kullanılan silah, en başarılı harita / mod;
+  çizgi, bar, pasta ve radar grafikleri; günlük / haftalık / aylık görünüm;
+  sayfalı maç geçmişi; hedef sistemi.
+- **Profil:** nick, sunucu, favori silah / kurt, hakkımda, avatar ve kapak
+  resmi (arka planda yüklenen, boyutu sınırlı görüntü önbelleği), rozetler.
+- **Sosyal (çevrimdışı):** yerel rehber / build / not / video linki kütüphanesi
+  ve sunucu özellikleri için yol haritası.
+- **Ayarlar:** Koyu / Gece / Açık tema, turuncu / kırmızı vurgu, Türkçe /
+  English, arayüz ölçeği, animasyon anahtarı, RSS kaynak yönetimi, SQLite ve
+  JSON dışa aktarma, JSON içe aktarma (birleştirme, tekrarsız), önbellek temizleme.
+- **Altyapı:** SQLx + gömülü migration'lar, Tokio görev köprüsü, oran sınırlı
+  ve boyut sınırlı HTTP istemcisi, TOML konfigürasyon, tracing logları,
+  GitHub Actions CI (Linux / Windows / macOS).

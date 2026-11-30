@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "verified": false,
+    "revision": 1,
+    "note": "Örnek veri: değerler topluluk tarafından oyunla karşılaştırılıp doğrulanmayı bekliyor. Düzeltmek için assets/data altındaki JSON dosyalarını güncelleyin veya veri klasörünüzdeki catalog/ dizinine kendi dosyanızı koyun."
+  },
+  "items": [
+    {
+      "id": "harbor",
+      "name": "Liman",
+      "description": "Konteyner yığınlarıyla dolu, dikey alanları olan orta boy harita.",
+      "spawn_points": [
+        "Kuzey rıhtım",
+        "Güney depo girişi"
+      ],
+      "sniper_zones": [
+        "Vinç kulesi",
+        "Depo çatısı"
+      ],
+      "close_combat_zones": [
+        "Konteyner labirenti",
+        "Gemi güvertesi altı"
+      ],
+      "recommended_weapons": [
+        "m4a1",
+        "mp5",
+        "awm"
+      ],
+      "tips": [
+        "Konteyner üstlerinden ani çıkışlar yapın.",
+        "Vinç kulesini erken kontrol eden takım avantaj kazanır."
+      ]
+    },
+    {
+      "id": "temple",
+      "name": "Tapınak",
+      "description": "Dar koridorlar ve merkezde açık bir avlu bulunan simetrik harita.",
+      "spawn_points": [
+        "Doğu kapısı",
+        "Batı kapısı"
+      ],
+      "sniper_zones": [
+        "Avluya bakan balkonlar"
+      ],
+      "close_combat_zones": [
+        "Yer altı geçitleri",
+        "Sütunlu koridor"
+      ],
+      "recommended_weapons": [
+        "spas12",
+        "p90",
+        "ak47"
+      ],
+      "tips": [
+        "Avluyu koşarak geçmeyin; yan koridorları kullanın.",
+        "Yer altı geçitleri hızlı rotasyon sağlar."
+      ]
+    },
+    {
+      "id": "desert_base",
+      "name": "Çöl Üssü",
+      "description": "Uzun görüş hatlarına sahip geniş, açık harita.",
+      "spawn_points": [
+        "Hangar",
+        "Radar istasyonu"
+      ],
+      "sniper_zones": [
+        "Su kulesi",
+        "Kum tepeleri"
+      ],
+      "close_combat_zones": [
+        "Kışla binaları"
+      ],
+      "recommended_weapons": [
+        "awm",
+        "scar_h",
+        "barrett"
+      ],
+      "tips": [
+        "Açıkta uzun süre kalmayın.",
+        "Duman ve el bombasıyla geçiş alanlarını kapatın."
+      ]
+    },
+    {
+      "id": "factory",
+      "name": "Fabrika",
+      "description": "Çok katlı, kapalı alanlarla dolu endüstriyel harita.",
+      "spawn_points": [
+        "Yükleme rampası",
+        "Ofis katı"
+      ],
+      "sniper_zones": [
+        "Üst köprü"
+      ],
+      "close_combat_zones": [
+        "Üretim hattı",
+        "Merdiven boşlukları"
+      ],
+      "recommended_weapons": [
+        "mp5",
+        "ump45",
+        "aa12"
+      ],
+      "tips": [
+        "Merdivenlerde ses gelen yöne ön atış yapın.",
+        "Üst köprü tüm hattı görür ama korunaksızdır."
+      ]
+    }
+  ]
+}
