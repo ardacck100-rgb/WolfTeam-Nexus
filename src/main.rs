@@ -125,29 +125,20 @@ fn main() -> anyhow::Result<()> {
     Ok(())
 }
 
-/// A simple procedurally drawn window icon (orange ring on black).
+/// The window / taskbar icon, embedded from `assets/icon.png`.
 fn app_icon() -> egui::IconData {
-    const SIZE: u32 = 64;
-    let mut rgba = Vec::with_capacity((SIZE * SIZE * 4) as usize);
-    let c = (SIZE as f32 - 1.0) / 2.0;
-    for y in 0..SIZE {
-        for x in 0..SIZE {
-            let d = ((x as f32 - c).powi(2) + (y as f32 - c).powi(2)).sqrt();
-            let px = if d < 12.0 {
-                [0xE5, 0x39, 0x35, 0xFF]
-            } else if (20.0..27.0).contains(&d) {
-                [0xFF, 0x7A, 0x1A, 0xFF]
-            } else if d < 31.5 {
-                [0x0F, 0x0F, 0x11, 0xFF]
-            } else {
-                [0, 0, 0, 0]
-            };
-            rgba.extend_from_slice(&px);
+    match image::load_from_memory(include_bytes!("../assets/icon.png")) {
+        Ok(img) => {
+            let rgba = img.to_rgba8();
+            egui::IconData {
+                width: rgba.width(),
+                height: rgba.height(),
+                rgba: rgba.into_raw(),
+            }
         }
-    }
-    egui::IconData {
-        rgba,
-        width: SIZE,
-        height: SIZE,
+        Err(e) => {
+            tracing::warn!("embedded icon could not be decoded: {e}");
+            egui::IconData::default()
+        }
     }
 }

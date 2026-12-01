@@ -58,3 +58,6 @@ cast_possible_truncation = "allow"
 cast_sign_loss = "allow"
 cast_possible_wrap = "allow"
 too_many_lines = "allow"
+
+[build-dependencies]
+winresource = "0.1"

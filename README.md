@@ -56,6 +56,29 @@ klasörünüzdeki `catalog/` dizinine koymanız yeterlidir.
 
 ## Kurulum
 
+### Windows (hazır sürüm)
+
+1. `WolfTeam-Nexus-windows-x64.zip` dosyasını indirin
+   ([Releases](https://github.com/ardacck100-rgb/WolfTeam-Nexus/releases) sayfası
+   veya Actions → **Release** iş akışının çıktısı).
+2. Zip'i bir klasöre çıkarın ve `WolfTeam-Nexus.exe` dosyasını çalıştırın.
+   Kurulum gerekmez; Windows 10 / 11 (64-bit) desteklenir.
+
+Uygulama imzalı olmadığı için Windows SmartScreen ilk açılışta
+"Windows kişisel bilgisayarınızı korudu" uyarısı gösterebilir:
+**Ek bilgi → Yine de çalıştır** ile açabilirsiniz.
+
+Yeni bir Windows paketi üretmek için `v*` biçiminde bir etiket (ör. `v0.1.0`)
+push etmek veya GitHub'da Actions → **Release** → *Run workflow* demek yeterlidir.
+
+Linux'tan Windows için çapraz derleme:
+
+```bash
+rustup target add x86_64-pc-windows-gnu
+sudo apt install gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64
+cargo build --release --target x86_64-pc-windows-gnu
+```
+
 ### Kaynaktan derleme
 
 [Rust](https://rustup.rs) (stable, 1.88+) gerekir.

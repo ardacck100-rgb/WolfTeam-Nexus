@@ -3,6 +3,13 @@
 Biçim [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) standardını,
 sürümleme [SemVer](https://semver.org/lang/tr/) kurallarını izler.
 
+## [Yayımlanmadı]
+
+### Eklendi
+- Windows sürümü: gömülü uygulama ikonu ve sürüm bilgisi (`build.rs`),
+  pencere/görev çubuğu ikonu, Linux'tan MinGW ile çapraz derleme desteği ve
+  etiketlerde Windows zip paketi üreten `Release` iş akışı.
+
 ## [0.1.0] — 2026-11-30
 
 İlk sürüm: uygulamanın temeli ve çevrimdışı çalışan tüm çekirdek modüller.

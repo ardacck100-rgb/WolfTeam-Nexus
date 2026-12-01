@@ -1,0 +1,43 @@
+name: Release
+
+# Builds the Windows executable. Runs on version tags (v0.1.0, …) and can be
+# started by hand from the Actions tab ("Run workflow").
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  windows:
+    name: Windows x64
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - name: Package
+        shell: pwsh
+        run: |
+          $dir = "WolfTeam-Nexus-windows-x64"
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          Copy-Item target/release/wolfteam-nexus.exe "$dir/WolfTeam-Nexus.exe"
+          Copy-Item README.md, LICENSE, CHANGELOG.md $dir
+          Compress-Archive -Path "$dir/*" -DestinationPath "$dir.zip" -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WolfTeam-Nexus-windows-x64
+          path: WolfTeam-Nexus-windows-x64.zip
+      - name: Attach to GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: WolfTeam-Nexus-windows-x64.zip
+          generate_release_notes: true
