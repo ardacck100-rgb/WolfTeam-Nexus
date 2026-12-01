@@ -223,6 +223,6 @@ mod tests {
         let mut f = valid();
         f.reset_keep_context();
         assert_eq!(f.map, "Liman");
-        assert!(f.kills.is_empty());
+        assert_eq!(f.kills.len(), 0);
     }
 }

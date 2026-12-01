@@ -99,7 +99,7 @@ mod tests {
     #[test]
     fn badges_follow_thresholds() {
         let mut s = StatsSummary::default();
-        assert!(earned(&s, &[]).is_empty());
+        assert_eq!(earned(&s, &[]).len(), 0);
         s.matches = 12;
         s.kills = 120;
         s.kd = 2.5;

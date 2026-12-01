@@ -180,10 +180,10 @@ mod tests {
     fn embedded_catalog_is_valid() {
         let (catalog, warnings) = load(None);
         assert!(warnings.is_empty(), "{warnings:#?}");
-        assert!(!catalog.weapons.is_empty());
-        assert!(!catalog.maps.is_empty());
-        assert!(!catalog.wolves.is_empty());
-        assert!(!catalog.modes.is_empty());
+        assert_ne!(catalog.weapons.len(), 0);
+        assert_ne!(catalog.maps.len(), 0);
+        assert_ne!(catalog.wolves.len(), 0);
+        assert_ne!(catalog.modes.len(), 0);
     }
 
     #[test]

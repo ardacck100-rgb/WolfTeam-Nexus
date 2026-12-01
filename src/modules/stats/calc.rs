@@ -462,6 +462,6 @@ mod tests {
     #[test]
     fn group_by_ignores_empty_keys() {
         let data = [m(1, 1, 1, 1, 0, MatchOutcome::Win, "  ", "", "")];
-        assert!(group_by(&data, |m| &m.data.map).is_empty());
+        assert_eq!(group_by(&data, |m| &m.data.map).len(), 0);
     }
 }

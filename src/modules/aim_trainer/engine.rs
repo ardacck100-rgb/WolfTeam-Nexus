@@ -579,7 +579,7 @@ mod tests {
         assert_eq!(s.click(0.5, pos2(10.0, 10.0)), ClickOutcome::Ignored);
         s.update(1.0, None);
         assert!(matches!(s.phase(), Phase::Countdown { .. }));
-        assert!(s.targets().is_empty());
+        assert_eq!(s.targets().len(), 0);
     }
 
     #[test]

@@ -603,7 +603,7 @@ mod tests {
         let all = repo.list_all().await.unwrap();
         assert!(all[0].saved);
         repo.delete(id).await.unwrap();
-        assert!(repo.list_all().await.unwrap().is_empty());
+        assert_eq!(repo.list_all().await.unwrap().len(), 0);
     }
 
     #[tokio::test]

@@ -189,7 +189,7 @@ mod tests {
     #[test]
     fn short_queries_return_nothing() {
         let (c, _) = catalog::load(None);
-        assert!(search(&c, &[], "a", 10).is_empty());
+        assert_eq!(search(&c, &[], "a", 10).len(), 0);
     }
 
     #[test]

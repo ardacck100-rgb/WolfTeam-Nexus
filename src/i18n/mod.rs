@@ -115,7 +115,7 @@ mod tests {
     fn locale_files_have_identical_keys() {
         let tr: BTreeSet<_> = TR.keys().collect();
         let en: BTreeSet<_> = EN.keys().collect();
-        assert!(!tr.is_empty());
+        assert_ne!(tr.len(), 0);
         let only_tr: Vec<_> = tr.difference(&en).collect();
         let only_en: Vec<_> = en.difference(&tr).collect();
         assert!(only_tr.is_empty(), "missing in en.toml: {only_tr:?}");
