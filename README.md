@@ -17,8 +17,8 @@ Rust · egui · SQLite — Windows, Linux ve macOS için tek kod tabanı.
 
 | Modül | Neler var? |
 |---|---|
-| **Dashboard** | K/D, headshot, kazanma oranı, son aim skoru, son maç, haftalık gelişim grafiği, son haberler, etkinlikler, son güncelleme, hızlı aksiyonlar |
-| **WolfTeam Companion** | Silah veritabanı (arama, kategori filtresi, sıralama, favoriler, **karşılaştırma modu**), haritalar (doğma noktaları, sniper ve yakın çatışma bölgeleri, önerilen silahlar, ipuçları), kurtlar, karakterler, oyun modları, RSS haberleri, etkinlik takvimi, yama notları |
+| **Dashboard** | Günün ipucu, K/D, headshot, kazanma oranı, son aim skoru, son maç, haftalık gelişim grafiği, son haberler, etkinlikler, son güncelleme, hızlı aksiyonlar |
+| **WolfTeam Companion** | Kaynaklı **rehberler** (başlangıç, kurtlar, çatışma, lag/performans, hesap güvenliği), silah veritabanı (arama, kategori filtresi, sıralama, favoriler, **karşılaştırma modu**), haritalar (doğma noktaları, sniper ve yakın çatışma bölgeleri, önerilen silahlar, ipuçları), kurtlar, karakterler, oyun modları, RSS haberleri, etkinlik takvimi, yama notları |
 | **Aim Trainer** | Reaction, Flick, Tracking, Precision, Speed Challenge, Endless ve Custom modları · skor, kombo, isabet, tepki süresi, kişisel rekor · haftalık/aylık gelişim grafikleri |
 | **Stats** | Doğrulamalı manuel maç girişi · K/D, HS%, ortalamalar, kazanma oranı, toplam süre, en çok kullanılan silah, en başarılı harita/mod · çizgi, bar, pasta, radar grafikleri · günlük/haftalık/aylık görünüm · hedef sistemi (100 kill, K/D 2.00, HS %50 …) |
 | **Profil** | Nick, sunucu, favori silah/kurt, hakkımda, avatar ve kapak resmi, verilerinden kazanılan **rozetler** |
@@ -47,9 +47,15 @@ Rust · egui · SQLite — Windows, Linux ve macOS için tek kod tabanı.
 
 ### Katalog verisi hakkında
 
-Silah, harita, kurt, karakter, mod, etkinlik ve yama notu verileri
-`assets/data/*.json` dosyalarından gelir. **Şu anki değerler örnek veridir ve
-oyunla doğrulanmamıştır** — uygulama bunu açıkça gösterir. Doğru verilerle
+Katalog verileri `assets/data/*.json` dosyalarından gelir:
+
+- **Rehberler, kurtlar ve oyun modları** Joygame forumu (resmi duyurular
+  dahil) ve topluluk kaynaklarından derlenmiştir. Metinler kaynaklardan
+  kopyalanmamış, kendi cümlelerimizle özetlenmiştir; her sayfanın altında
+  tarihli kaynak bağlantıları bulunur. Oyun güncellemeleriyle değişmiş
+  olabilirler.
+- **Silah değerleri, haritalar, karakterler, etkinlikler ve yama notları
+  hâlâ örnek veridir** ve oyunla doğrulanmamıştır; uygulama bunu açıkça gösterir. Doğru verilerle
 katkıda bulunmak için [CONTRIBUTING.md](CONTRIBUTING.md) dosyasına bakın.
 Kendi düzeltmelerinizi derleme yapmadan denemek için JSON dosyasını veri
 klasörünüzdeki `catalog/` dizinine koymanız yeterlidir.

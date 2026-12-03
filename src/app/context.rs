@@ -52,6 +52,7 @@ pub enum Focus {
     Wolf(String),
     Character(String),
     Mode(String),
+    GameGuide(String),
     Events,
     PatchNotes,
     News,

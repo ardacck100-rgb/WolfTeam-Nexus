@@ -19,7 +19,7 @@ struct DataFile<T> {
 }
 
 /// Embedded default files: `(file name, contents)`.
-const EMBEDDED: [(&str, &str); 7] = [
+const EMBEDDED: [(&str, &str); 8] = [
     (
         "weapons.json",
         include_str!("../../../assets/data/weapons.json"),
@@ -44,6 +44,10 @@ const EMBEDDED: [(&str, &str); 7] = [
     (
         "patch_notes.json",
         include_str!("../../../assets/data/patch_notes.json"),
+    ),
+    (
+        "guides.json",
+        include_str!("../../../assets/data/guides.json"),
     ),
 ];
 
@@ -102,6 +106,9 @@ pub fn load(override_dir: Option<&Path>) -> (Catalog, Vec<String>) {
         modes: section("modes.json", override_dir, &mut warnings, &mut metas),
         events: section("events.json", override_dir, &mut warnings, &mut metas),
         patch_notes: section("patch_notes.json", override_dir, &mut warnings, &mut metas),
+        // Guides carry their own sources, so their meta does not decide
+        // whether the catalog is flagged as unverified.
+        guides: section("guides.json", override_dir, &mut warnings, &mut Vec::new()),
     };
     catalog.meta = CatalogMeta {
         verified: !metas.is_empty() && metas.iter().all(|m| m.verified),
@@ -169,6 +176,23 @@ pub fn validate(catalog: &Catalog) -> Vec<String> {
             problems.push(format!("event {} ends before it starts", e.id));
         }
     }
+    let mut guide_ids = HashSet::new();
+    for g in &catalog.guides {
+        if !guide_ids.insert(g.id.as_str()) {
+            problems.push(format!("duplicate guide id: {}", g.id));
+        }
+        if g.sources.is_empty() {
+            problems.push(format!("guide {} has no sources", g.id));
+        }
+        for s in &g.sources {
+            if !crate::utils::validation::is_http_url(&s.url) {
+                problems.push(format!(
+                    "guide {} has an invalid source URL: {}",
+                    g.id, s.url
+                ));
+            }
+        }
+    }
     problems
 }
 
@@ -184,6 +208,11 @@ mod tests {
         assert_ne!(catalog.maps.len(), 0);
         assert_ne!(catalog.wolves.len(), 0);
         assert_ne!(catalog.modes.len(), 0);
+        assert_ne!(catalog.guides.len(), 0);
+        assert!(
+            catalog.wolves.iter().all(|w| w.hp.is_some()),
+            "every wolf should list its HP"
+        );
     }
 
     #[test]
@@ -208,7 +237,9 @@ mod tests {
         catalog.maps[0].recommended_weapons.push("nope".into());
         let dup = catalog.weapons[0].clone();
         catalog.weapons.push(dup);
+        catalog.guides[0].sources[0].url = "javascript:alert(1)".into();
         let problems = validate(&catalog);
+        assert!(problems.iter().any(|p| p.contains("invalid source URL")));
         assert!(problems.iter().any(|p| p.contains("unknown weapon nope")));
         assert!(problems.iter().any(|p| p.contains("duplicate weapon")));
     }

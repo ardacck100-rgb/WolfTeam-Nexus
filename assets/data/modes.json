@@ -1,78 +1,211 @@
 {
   "meta": {
     "verified": false,
-    "revision": 1,
-    "note": "Örnek veri: değerler topluluk tarafından oyunla karşılaştırılıp doğrulanmayı bekliyor. Düzeltmek için assets/data altındaki JSON dosyalarını güncelleyin veya veri klasörünüzdeki catalog/ dizinine kendi dosyanızı koyun."
+    "revision": 2,
+    "note": "Türkiye sunucusundaki mod adları ve kuralları topluluk kaynaklarından derlendi (Aralık 2026). Oda ayarları ve güncellemeler kuralları değiştirebilir."
   },
   "items": [
     {
-      "id": "tdm",
-      "name": "Takım Ölüm Maçı",
+      "id": "isgal",
+      "name": "İşgal",
       "rules": [
-        "İki takım karşı karşıya gelir.",
-        "Ölen oyuncu yeniden doğar."
+        "Haritada 5 üs bulunur.",
+        "Bir üssün yakınında kalan takım, zamanla üssün kontrolünü ele geçirir.",
+        "Oda ayarına göre kurt kullanımı serbest ya da kısıtlı olabilir."
       ],
-      "win_condition": "Hedef skora ilk ulaşan veya süre sonunda önde olan takım kazanır.",
+      "win_condition": "Süre sonunda üsleri daha iyi kontrol eden takım kazanır.",
       "tactics": [
-        "Takım halinde hareket edin.",
-        "Kritik noktaları kontrol edin."
+        "Bütün üslere dağılmak yerine iki-üç üssü birlikte tutun.",
+        "Gardiyan Kurt üs savunmasında, Buz Kurt ve Deli Kurt da üsse saldıranları durdurmada etkilidir.",
+        "Kaybedilen üsse tek tek değil, takımca dönün."
       ],
-      "recommended_equipment": [
-        "m4a1",
-        "ak47",
-        "mp5"
+      "recommended_equipment": [],
+      "sources": [
+        {
+          "title": "Wolfteam Oyun Modları — Wolfteam Türkiye Blog",
+          "url": "https://wolfteamjoygametr.blogspot.com/p/wolfteam-oyun-modlar.html",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam'deki Oyun Modları — Flank Esports",
+          "url": "https://www.flankesports.com/wolfteamdeki-oyun-modlari/",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam Kurt Rehberi 2025 — serverlar.com.tr",
+          "url": "https://www.serverlar.com.tr/konu/wolfteam-kurt-isimleri-ve-ozellikleri-2025-guncel-rehber.1658/",
+          "date": "26.04.2025"
+        }
       ]
     },
     {
-      "id": "ffa",
-      "name": "Herkes Tek",
+      "id": "yikim",
+      "name": "Yıkım",
       "rules": [
-        "Takım yoktur, herkes herkese karşıdır."
+        "Kırmızı takım B1 ya da B2 alanından birine bomba kurmaya çalışır, mavi takım bunu engeller.",
+        "Raund bazlıdır; bir takımın bütün oyuncuları düşerse raundu karşı takım alır."
       ],
-      "win_condition": "En çok öldürmeyi yapan oyuncu kazanır.",
+      "win_condition": "Bombayı patlatan veya rakip takımı tamamen düşüren taraf raundu kazanır.",
       "tactics": [
-        "Çatışma bitince hemen konum değiştirin.",
-        "Üçüncü taraf saldırılarına dikkat edin."
+        "Bilgi toplamadan bomba alanına girmeyin.",
+        "Savunmada iki farklı açıdan çapraz ateş kurun.",
+        "Ölünce yeniden doğmadığınız için gereksiz düellolara girmeyin."
       ],
-      "recommended_equipment": [
-        "mp5",
-        "p90",
-        "deagle"
+      "recommended_equipment": [],
+      "sources": [
+        {
+          "title": "Wolfteam Oyun Modları — Wolfteam Türkiye Blog",
+          "url": "https://wolfteamjoygametr.blogspot.com/p/wolfteam-oyun-modlar.html",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam'deki Oyun Modları — Flank Esports",
+          "url": "https://www.flankesports.com/wolfteamdeki-oyun-modlari/",
+          "date": ""
+        },
+        {
+          "title": "WolfTeam Yıkım Modu — wolf2team Wiki",
+          "url": "https://wolf2team.com/wiki/modlar/yikim/",
+          "date": ""
+        }
       ]
     },
     {
-      "id": "bomb",
-      "name": "Bomba Görevi",
+      "id": "s2_yikim",
+      "name": "S2 Yıkımı",
       "rules": [
-        "Saldıran takım bombayı kurar, savunan takım önlemeye çalışır.",
-        "Rauntlarda yeniden doğma yoktur."
+        "İnsanlar ile kurtların karşılaştığı yıkım modudur: kırmızı takım insan, mavi takım kurt olarak oynar."
       ],
-      "win_condition": "Bombayı patlatan ya da etkisiz hale getiren / rakip takımı yok eden taraf raundu kazanır.",
+      "win_condition": "Yıkım kurallarıyla: bomba görevi tamamlanır ya da rakip takım düşürülür.",
       "tactics": [
-        "Bilgi toplamadan bölgeye girmeyin.",
-        "Savunmada çapraz ateş kurun."
+        "Forum rehberleri K/D, altın ve GP kazanmak için bu modu öneriyor.",
+        "İnsan tarafında iyi bir silah ve sabit nişan büyük fark yaratır.",
+        "Kurt tarafında açık alanda tek başına koşmak yerine siperden siper ilerleyin."
       ],
-      "recommended_equipment": [
-        "ak47",
-        "awm",
-        "frag"
+      "recommended_equipment": [],
+      "sources": [
+        {
+          "title": "Wolfteam Oyun Modları — Wolfteam Türkiye Blog",
+          "url": "https://wolfteamjoygametr.blogspot.com/p/wolfteam-oyun-modlar.html",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam'deki Oyun Modları — Flank Esports",
+          "url": "https://www.flankesports.com/wolfteamdeki-oyun-modlari/",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam Yeni Başlayanlar Kısa ve Öz Bilgiler — Joygame Forum",
+          "url": "https://www.joygame.com/forum/wolfteam/konu/wolfteam-yeni-baslayanlar-kisa-ve-oz-bilgiler/2624274c-6e08-425e-92a0-edb6435b8d1d",
+          "date": "03.11.2013"
+        }
       ]
     },
     {
-      "id": "ctf",
-      "name": "Bayrak Kapmaca",
+      "id": "uyku",
+      "name": "Uyku Modu",
       "rules": [
-        "Rakip bayrağı alıp kendi üssünüze getirin."
+        "Rakipleri uyutur, uyutulan takım arkadaşlarınızı uyandırırsınız."
       ],
-      "win_condition": "Belirlenen sayıda bayrak getiren takım kazanır.",
+      "win_condition": "Kaynaklar ayrıntılı kazanma şartını belirtmiyor; temel amaç rakipleri uyutup kendi takımını ayakta tutmak.",
       "tactics": [
-        "Hızlı oyuncular bayrak taşısın.",
-        "Üssü boş bırakmayın."
+        "Takım oyunu bu modda kazanmanın tek yolu: arkadaşlarınızı uyandırmayı önceliklendirin.",
+        "K/D baskısı düşük olduğu için yeni başlayanlara önerilir."
       ],
-      "recommended_equipment": [
-        "famas",
-        "m249",
-        "mp5"
+      "recommended_equipment": [],
+      "sources": [
+        {
+          "title": "Wolfteam Oyun Modları — Wolfteam Türkiye Blog",
+          "url": "https://wolfteamjoygametr.blogspot.com/p/wolfteam-oyun-modlar.html",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam'deki Oyun Modları — Flank Esports",
+          "url": "https://www.flankesports.com/wolfteamdeki-oyun-modlari/",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam Yeni Başlayanlar Kısa ve Öz Bilgiler — Joygame Forum",
+          "url": "https://www.joygame.com/forum/wolfteam/konu/wolfteam-yeni-baslayanlar-kisa-ve-oz-bilgiler/2624274c-6e08-425e-92a0-edb6435b8d1d",
+          "date": "03.11.2013"
+        }
+      ]
+    },
+    {
+      "id": "kurt_avi",
+      "name": "Kurt Avı",
+      "rules": [
+        "Bir takım insanlardan, diğer takım kurtlardan oluşur.",
+        "Kurt tarafında Kral Kurtlar bulunur ve Kral Kurtların 3 kez doğma hakkı vardır."
+      ],
+      "win_condition": "Kaynaklar ayrıntılı kazanma şartını belirtmiyor; insanlar kurtları, kurtlar insanları alt etmeye çalışır.",
+      "tactics": [
+        "İnsan tarafında sırt sırta verip köşelere çekilin.",
+        "Kral Kurtların doğma hakkını takip edin."
+      ],
+      "recommended_equipment": [],
+      "sources": [
+        {
+          "title": "Wolfteam Oyun Modları — Wolfteam Türkiye Blog",
+          "url": "https://wolfteamjoygametr.blogspot.com/p/wolfteam-oyun-modlar.html",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam'deki Oyun Modları — Flank Esports",
+          "url": "https://www.flankesports.com/wolfteamdeki-oyun-modlari/",
+          "date": ""
+        }
+      ]
+    },
+    {
+      "id": "olum_oyunu",
+      "name": "Ölüm Oyunu",
+      "rules": [
+        "Takım ya da bireysel olarak en çok öldürmeyi yapmaya çalışılır.",
+        "Klasik varyantta kurt dönüşümü kapalıdır."
+      ],
+      "win_condition": "Daha fazla öldürme puanına sahip takım veya oyuncu kazanır.",
+      "tactics": [
+        "Çatışma bitince hemen yer değiştirin.",
+        "Kurtların açık olduğu odalarda Hayalet Kurt-2, Zeki Kurt ve Güçlü Kurt öne çıkar."
+      ],
+      "recommended_equipment": [],
+      "sources": [
+        {
+          "title": "Wolfteam Oyun Modları — Wolfteam Türkiye Blog",
+          "url": "https://wolfteamjoygametr.blogspot.com/p/wolfteam-oyun-modlar.html",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam'deki Oyun Modları — Flank Esports",
+          "url": "https://www.flankesports.com/wolfteamdeki-oyun-modlari/",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam Kurt Rehberi 2025 — serverlar.com.tr",
+          "url": "https://www.serverlar.com.tr/konu/wolfteam-kurt-isimleri-ve-ozellikleri-2025-guncel-rehber.1658/",
+          "date": "26.04.2025"
+        }
+      ]
+    },
+    {
+      "id": "bicak",
+      "name": "Bıçak Modu",
+      "rules": [
+        "Yalnızca bıçak kullanılabilen ölüm oyunu varyantıdır."
+      ],
+      "win_condition": "En çok öldürmeyi yapan taraf kazanır.",
+      "tactics": [
+        "Zıplayarak ve sağa sola hareket ederek yaklaşın.",
+        "Forum rehberi, karakteri güçlü olan oyunculara altın ve GP kazanmak için bu modu öneriyor."
+      ],
+      "recommended_equipment": [],
+      "sources": [
+        {
+          "title": "Wolfteam Yeni Başlayanlar Kısa ve Öz Bilgiler — Joygame Forum",
+          "url": "https://www.joygame.com/forum/wolfteam/konu/wolfteam-yeni-baslayanlar-kisa-ve-oz-bilgiler/2624274c-6e08-425e-92a0-edb6435b8d1d",
+          "date": "03.11.2013"
+        }
       ]
     }
   ]

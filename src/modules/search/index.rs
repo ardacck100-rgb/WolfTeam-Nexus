@@ -18,6 +18,7 @@ pub enum HitKind {
     Event,
     Patch,
     Guide,
+    GameGuide,
 }
 
 impl HitKind {
@@ -32,6 +33,7 @@ impl HitKind {
             Self::Event => "📅",
             Self::Patch => "📝",
             Self::Guide => "📚",
+            Self::GameGuide => "🎓",
         }
     }
 
@@ -46,6 +48,7 @@ impl HitKind {
             Self::Event => "search.kind.event",
             Self::Patch => "search.kind.patch",
             Self::Guide => "search.kind.guide",
+            Self::GameGuide => "search.kind.game_guide",
         }
     }
 }
@@ -162,6 +165,17 @@ pub fn search(catalog: &Catalog, guides: &[Guide], query: &str, limit: usize) ->
             Some(Focus::PatchNotes),
         );
     }
+    for g in &catalog.guides {
+        let headings: Vec<&str> = g.sections.iter().map(|s| s.heading.as_str()).collect();
+        let joined = headings.join(" ");
+        push(
+            HitKind::GameGuide,
+            &g.title,
+            &[&g.title, &g.summary, &joined, t(g.category.i18n_key())],
+            Route::Companion,
+            Some(Focus::GameGuide(g.id.clone())),
+        );
+    }
     for g in guides {
         push(
             HitKind::Guide,
@@ -216,6 +230,17 @@ mod tests {
         let hits = search(&c, &[g], "gizli taktik", 10);
         assert_eq!(hits.len(), 1);
         assert_eq!(hits[0].route, Route::Social);
+    }
+
+    #[test]
+    fn finds_game_guides() {
+        let (c, _) = catalog::load(None);
+        let g = &c.guides[0];
+        let hits = search(&c, &[], &g.title, 10);
+        assert!(
+            hits.iter()
+                .any(|h| h.focus == Some(Focus::GameGuide(g.id.clone())))
+        );
     }
 
     #[test]

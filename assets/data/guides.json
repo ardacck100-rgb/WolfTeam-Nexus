@@ -1,0 +1,288 @@
+{
+  "meta": {
+    "verified": false,
+    "revision": 1,
+    "note": "Rehberler topluluk ve resmi forum kaynaklarından özetlenmiştir; her rehberin kaynakları ve tarihleri rehberin altında listelenir. Metinler kaynaklardan kopyalanmamış, uygulama için yeniden yazılmıştır."
+  },
+  "items": [
+    {
+      "id": "baslangic",
+      "title": "Yeni Başlayanlar İçin Temel Rehber",
+      "category": "beginner",
+      "summary": "İlk haftalarında en çok fark yaratan alışkanlıklar: doğru mod seçimi, ses, hareket ve takım oyunu.",
+      "sections": [
+        {
+          "heading": "Doğru modla başla",
+          "points": [
+            "K/D baskısı düşük takım modlarıyla başla: Uyku Modu, S2 Yıkımı ve İşgal gibi modlar oyunu öğrenmek için uygundur.",
+            "Başlarken çok dolu olmayan kanalları tercih et.",
+            "Bıçak modu ve S2 Yıkımı, forum rehberlerinde altın ve GP kazanmak için de öneriliyor."
+          ]
+        },
+        {
+          "heading": "Kulağını kullan",
+          "points": [
+            "Arka planda müzik çalma; oyun içi sesleri açık tut. Ayak sesleri rakibin yerini ele verir."
+          ]
+        },
+        {
+          "heading": "Hareket ve nişan",
+          "points": [
+            "Asla sabit durma: sağa sola hareket et ve zıpla. Sabit hedefler en kolay vurulan hedeflerdir.",
+            "Nişangahını kafa hizasında tut; köşeyi döndüğünde nişanını yeniden ayarlamak zorunda kalmazsın.",
+            "Her atışın headshot olması gerekmez; gövdeye isabetli atışlar da öldürür."
+          ]
+        },
+        {
+          "heading": "Takımla oyna",
+          "points": [
+            "Kurt olarak tek başına öne fırlama; takımla birlikte ilerle ve arkanı kontrol et.",
+            "Maça girmeden önce Aim Trainer'ın Reaction ve Flick modlarında birkaç dakika ısınabilirsin."
+          ]
+        },
+        {
+          "heading": "Harcamalarını planla",
+          "points": [
+            "Nakit ve altını tek seferde dağıtmak yerine birikim yap; önce sık kullanacağın karakter ve silaha yatırım yap.",
+            "Nakit yüklemeyi yalnızca resmi kanallardan yap; forumlardaki 'indirimli JP' ilanlarına itibar etme."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wolfteam Yeni Başlayanlar Kısa ve Öz Bilgiler — Joygame Forum",
+          "url": "https://www.joygame.com/forum/wolfteam/konu/wolfteam-yeni-baslayanlar-kisa-ve-oz-bilgiler/2624274c-6e08-425e-92a0-edb6435b8d1d",
+          "date": "03.11.2013"
+        },
+        {
+          "title": "Wolfteam Stout Rehberi — Joygame Forum",
+          "url": "https://www.joygame.com/forum/wolfteam/konu/wolfteam-stout-rehberi-dev-konu-sabit/a417e5ac-b392-4600-aaef-61fc150279f8",
+          "date": "09.11.2013"
+        }
+      ],
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "kurt-rehberi",
+      "title": "Kurt Rehberi: Hangi Kurt, Ne Zaman?",
+      "category": "wolves",
+      "summary": "Dokuz kurdun özeti ve moda göre kurt seçimi. Ayrıntılı değerler Companion › Kurtlar sekmesinde.",
+      "sections": [
+        {
+          "heading": "İlk kurt seçimi",
+          "points": [
+            "Yeni başlıyorsan Normal Kurt ile mekaniği öğren, ilk SP'lerinle Güçlü Kurt'u al: ucuzdur ve 260 can verir.",
+            "Zeki Kurt da yalnızca 200 SP'dir ama 160 canla hata affetmez; kontrolüne güveniyorsan dene."
+          ]
+        },
+        {
+          "heading": "Moda göre seçim",
+          "points": [
+            "Ölüm Oyunu: Hayalet Kurt-2 ve Zeki Kurt hız ve gizlilikle, Güçlü Kurt dengesiyle öne çıkar.",
+            "İşgal: Gardiyan Kurt üs savunmasında; Buz Kurt ve Deli Kurt üsse gelenleri durdurmada etkilidir.",
+            "Kalabalık çatışmalarda Vahşi Kurt'un kendini feda eden saldırısı birden fazla rakibi alabilir."
+          ]
+        },
+        {
+          "heading": "Yetenek ipuçları",
+          "points": [
+            "Hayalet Kurt yalnızca dururken tamamen görünmezdir: geçiş noktalarında hareketsiz bekleyip pusu kur.",
+            "Gardiyan Kurt'un kalkanını (sağ tık) yoğun ateş altına girmeden hemen önce aç.",
+            "Buz Kurt ve Deli Kurt yeteneklerini sağ tık + R ile kullanır; dar koridorlarda isabet ettirmek çok daha kolaydır.",
+            "Zeki Kurt ile takımın çatışmalarında son vuruşu yapmaya çalış: her öldürme YP'ni artırır."
+          ]
+        },
+        {
+          "heading": "Kurt olarak hayatta kal",
+          "points": [
+            "Açık alanda tek başına koşma; keskin nişancılar için en kolay hedef budur. Siperden sipere ilerle.",
+            "Dönüşümü mümkünse siper arkasında, rakibin görüş alanı dışında yap.",
+            "SP maliyetleri kaynaklara göre değişebilir; satın almadan önce oyundaki güncel değeri kontrol et."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wolfteam Kurt Rehberi 2025 — serverlar.com.tr",
+          "url": "https://www.serverlar.com.tr/konu/wolfteam-kurt-isimleri-ve-ozellikleri-2025-guncel-rehber.1658/",
+          "date": "26.04.2025"
+        },
+        {
+          "title": "Wolfteam Kurt İsimleri ve Özellikleri — webesinti.com",
+          "url": "https://webesinti.com/wolfteam-kurt-isimleri-ozellikleri/",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam Kurtları ve Tüm Özellikleri — bilimsel.net",
+          "url": "https://bilimsel.net/wolfteam-kurtlari/",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam Kurt ve Kurt Özellikleri — wolfteamgenelfrm (blog)",
+          "url": "http://wolfteamgenelfrm.blogspot.com/2013/07/wolfteam-kurt-ve-kurt-ozellikleri.html",
+          "date": "07.2013"
+        }
+      ],
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "insan-taktikleri",
+      "title": "İnsan Olarak Kurtlara Karşı ve Keskin Nişancı Taktikleri",
+      "category": "combat",
+      "summary": "Kurtlara karşı hayatta kalma, keskin nişancı tüfekleriyle oynama ve tabanca kullanımı üzerine pratik ipuçları.",
+      "sections": [
+        {
+          "heading": "Kurtlara karşı",
+          "points": [
+            "Kurt uzaktayken sıkabildiğin kadar sık; yaklaştıkça nişanını kafasına taşı.",
+            "Bir kurt üstüne atladığında geri çekil: atlama saldırısı çoğu zaman tam önüne düşer, bu anda kafasını hedefle.",
+            "Silahlı bir rakibe gereğinden fazla yaklaşma; mesafe insan için avantajdır."
+          ]
+        },
+        {
+          "heading": "Keskin nişancı tüfekleri",
+          "points": [
+            "Dürbünsüz atış için önce dürbünü açıp hedefi belirle, kapat ve hemen ateş et.",
+            "Yarı otomatik tüfeklerde seri ateş etmek yerine tek tek, kontrollü atış yap.",
+            "Bir keskin nişancı seni gördüyse sabit durma; hareket ederken karşılık ver.",
+            "Başka bir yere odaklanmış sabit bir rakip gördüğünde vakit kaybetmeden kafasına nişan al.",
+            "En pahalı tüfek şart değil: hafif dürbünlü tüfeklerle de yüksek skor yapılabilir."
+          ]
+        },
+        {
+          "heading": "Yedek silah",
+          "points": [
+            "Güvendiğin bir tabanca taşı; kurtların kapalı olduğu modlarda yakın mesafede tabancaya geç.",
+            "Taramalı silahı olan bir rakibe karşı zıplayarak hareket etmek isabet almanı zorlaştırır."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wolfteam Stout Rehberi — Joygame Forum",
+          "url": "https://www.joygame.com/forum/wolfteam/konu/wolfteam-stout-rehberi-dev-konu-sabit/a417e5ac-b392-4600-aaef-61fc150279f8",
+          "date": "09.11.2013"
+        },
+        {
+          "title": "Wolfteam Yeni Başlayanlar Kısa ve Öz Bilgiler — Joygame Forum",
+          "url": "https://www.joygame.com/forum/wolfteam/konu/wolfteam-yeni-baslayanlar-kisa-ve-oz-bilgiler/2624274c-6e08-425e-92a0-edb6435b8d1d",
+          "date": "03.11.2013"
+        }
+      ],
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "baglanti-performans",
+      "title": "Lag, Odadan Düşme ve Performans Çözümleri",
+      "category": "performance",
+      "summary": "Bağlantı ayarları, Otomatik ile Aktarıcı sunucu farkı, tam ekran sorunu ve sık görülen giriş hataları.",
+      "sections": [
+        {
+          "heading": "Temel bağlantı ayarları",
+          "points": [
+            "Başlatıcıya yönetici izni ver: oyun klasöründeki NyxLauncher.exe › Özellikler › Uyumluluk › 'Bu programı yönetici olarak çalıştır'.",
+            "Windows Defender Güvenlik Duvarı'nda wolfteam.exe için hem Özel hem Ortak ağa izin ver (Denetim Masası › Sistem ve Güvenlik › Windows Defender Güvenlik Duvarı › Bir uygulamaya izin ver).",
+            "Ping (ms) değeri çok yüksek oyuncuların bulunduğu odalarda bağlantı kopmaları sıklaşır; mümkünse düşük ping'li odaları seç."
+          ]
+        },
+        {
+          "heading": "Otomatik mi, Aktarıcı sunucu mu?",
+          "points": [
+            "Ayarlar › Ağ sekmesinde iki seçenek var. Otomatik önce oyuncular arası doğrudan (P2P) bağlantıyı dener: ping düşüktür ama odayı kuranın interneti zayıfsa herkes lag yaşar.",
+            "Aktarıcı sunucu bağlantıyı oyunun resmi sunucusu üzerinden geçirir: ping biraz artabilir ama oda daha kararlı olur ve odadan düşme azalır.",
+            "Bağlantın kararsızsa Aktarıcı sunucuyu seç; internetin sağlamsa daha düşük ping için Otomatik'i deneyebilirsin.",
+            "Oyun bu seçimi bazen kaydetmiyor. Kalıcı yapmak için oyun klasöründeki Profiles/Player.txt dosyasında NetWorkStats değerini 1 (Aktarıcı) veya 0 (Otomatik) yap."
+          ]
+        },
+        {
+          "heading": "Görüntü ve performans",
+          "points": [
+            "1366x768 dizüstülerde oyun tam ekranı doldurmuyorsa ekran kartı kontrol panelinde ölçeklendirmeyi 'Tam ekran' yap (Intel panelinde 'Ölçeklendirme'; AMD ve NVIDIA panellerinde de benzer bir GPU ölçeklendirme ayarı bulunur).",
+            "Oyun takılıyorsa arka planda internet ve ekran kartı kullanan programları kapat."
+          ]
+        },
+        {
+          "heading": "Sık hatalar",
+          "points": [
+            "S48 hatası ve diğer giriş hatalarında en güvenilir çözüm oyunu tamamen kaldırıp resmi siteden yeniden kurmaktır.",
+            "Hata çözümü için bilinmeyen sitelerden oyun dosyası indirme; virüs ve hesap çalınması riski taşır.",
+            "Sorun devam ederse Joygame destek sistemi üzerinden talep oluştur."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "[Rehber] WolfTeam Lag ve Odadan Düşme Çözümü — Joygame Forum",
+          "url": "https://www.joygame.com/forum/wolfteam/konu/rehber-wolfteam-lag-ve-odadan-dusme-cozumu/041beaae-01d7-422f-a12f-5ec21a2d1c56",
+          "date": "29.07.2026"
+        },
+        {
+          "title": "Wolfteam Yeni Başlayanlar Kısa ve Öz Bilgiler — Joygame Forum",
+          "url": "https://www.joygame.com/forum/wolfteam/konu/wolfteam-yeni-baslayanlar-kisa-ve-oz-bilgiler/2624274c-6e08-425e-92a0-edb6435b8d1d",
+          "date": "03.11.2013"
+        },
+        {
+          "title": "Wolfteam'de Tam Ekran Oynama — Joygame Forum",
+          "url": "https://www.joygame.com/forum/wolfteam/konu/wolfteamda-tam-ekran-oynama-keyfi-yasamak-istiyorsaniz-iceri/46704fc3-a5e3-482a-9186-781fb79c27ed",
+          "date": "01.11.2014"
+        },
+        {
+          "title": "Wolfteam S48 Hatası Çözümü — Joygame Forum",
+          "url": "https://www.joygame.com/forum/wolfteam/konu/wolfteam-s48-hatasi-100-cozumu/746ae249-3b65-47a7-a7df-72f5955ff2c5",
+          "date": "03.11.2013"
+        }
+      ],
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "hesap-guvenligi",
+      "title": "Hesap Güvenliği ve Ban Sebepleri",
+      "category": "account",
+      "summary": "Resmi duyurudaki ceza sebepleri ve hesabını kaptırmamak için alınacak önlemler.",
+      "sections": [
+        {
+          "heading": "Resmi ban sebepleri",
+          "points": [
+            "Oda veya eşya satışı, odaları meşgul etmek ve kurallara aykırı oda adları.",
+            "Küfür, hakaret ve reklam.",
+            "Hile ve üçüncü parti programlarla oyuna müdahale.",
+            "Oyun hatalarını suistimal edip haksız kazanç sağlamak.",
+            "Başka birinin kimliğine bürünmek: çağrı adına ekleme yapmak veya belirsiz isimler kullanmak.",
+            "Tehdit, şantaj ve yasa dışı içerikli yazışmalar; dini, siyasi ve etnik içerikli yazışmalar.",
+            "Etkinlik odalarına benzer isimli odalar açmak.",
+            "Hesabını başkasıyla paylaşmak."
+          ],
+          "reference": true
+        },
+        {
+          "heading": "Hesabını koru",
+          "points": [
+            "Hesap bilgilerini kimseyle paylaşma; paylaşmak hem güvenlik riski hem de başlı başına ceza sebebidir.",
+            "İkincil şifreni güvenli bir yere not et: forumdaki en yaygın sorunlardan biri ikincil şifreyi unutup hesaba girememek.",
+            "Hesabına bağlı e-posta ve telefon numarasının güncel olduğundan emin ol; çalınan hesapları geri almak için bunlar gerekir.",
+            "'Hile', 'sınırsız envanter' veya 'indirimli JP' vaat eden ilanlar dolandırıcılık ve ban riskidir; uzak dur."
+          ]
+        },
+        {
+          "heading": "Ceza alırsan",
+          "points": [
+            "Oyun içi cezalar forumda konuşulamaz; itirazını Joygame destek sistemi üzerinden yap."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Ban Sebepleri (resmi duyuru, Wolfteam Ekibi) — Joygame Forum",
+          "url": "https://www.joygame.com/forum/wolfteam/konu/ban-sebepleri-okumadan-konu-acmayin/8ace6191-654b-4d06-a37d-931d803bdbb9",
+          "date": "28.01.2016"
+        },
+        {
+          "title": "Sıkça Sorulan Sorular bölümü — Joygame Forum",
+          "url": "https://www.joygame.com/forum/wolfteam/bolum/sikca-sorulan-sorular/28",
+          "date": ""
+        }
+      ],
+      "updated": "2026-12-03"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 use std::cmp::Ordering;
 use std::collections::HashSet;
 
-use crate::models::{Weapon, WeaponCategory};
+use crate::models::{GameGuide, GuideCategory, Weapon, WeaponCategory};
 
 /// Folds text for lenient, Turkish-aware matching: lower-case and strip the
 /// Turkish diacritics so that "sniper", "Snıper" and "SNİPER" all match.
@@ -33,6 +33,28 @@ pub fn matches_query(fields: &[&str], query: &str) -> bool {
     query
         .split_whitespace()
         .all(|term| haystack.iter().any(|h| h.contains(term)))
+}
+
+/// Guides in `category` (all when `None`) whose title, summary or tips
+/// match `query`.
+pub fn filter_guides<'a>(
+    guides: &'a [GameGuide],
+    category: Option<GuideCategory>,
+    query: &str,
+) -> Vec<&'a GameGuide> {
+    guides
+        .iter()
+        .filter(|g| category.is_none_or(|c| g.category == c))
+        .filter(|g| {
+            if query.trim().is_empty() {
+                return true;
+            }
+            let mut fields: Vec<&str> = vec![&g.title, &g.summary];
+            fields.extend(g.sections.iter().map(|s| s.heading.as_str()));
+            fields.extend(g.tips());
+            matches_query(&fields, query)
+        })
+        .collect()
 }
 
 /// Sort keys for the weapon list.
@@ -272,6 +294,22 @@ mod tests {
             ..WeaponFilter::default()
         };
         assert_eq!(filter_weapons(&ws, &f, &favs)[0].id, "awm");
+    }
+
+    #[test]
+    fn guide_filter_matches_tips_and_category() {
+        let (catalog, _) = crate::modules::companion::catalog::load(None);
+        let all = filter_guides(&catalog.guides, None, "");
+        assert_eq!(all.len(), catalog.guides.len());
+        let perf = filter_guides(&catalog.guides, Some(GuideCategory::Performance), "");
+        assert!(
+            perf.iter()
+                .all(|g| g.category == GuideCategory::Performance)
+        );
+        // "aktarici" only appears inside a tip, and without Turkish letters.
+        let hits = filter_guides(&catalog.guides, None, "aktarici sunucu");
+        assert_eq!(hits.len(), 1);
+        assert_eq!(hits[0].category, GuideCategory::Performance);
     }
 
     #[test]

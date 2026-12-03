@@ -101,6 +101,8 @@ impl DashboardPage {
 
                 self.key_numbers(ui, &p);
                 ui.add_space(6.0);
+                tip_of_the_day(ui, ctx);
+                ui.add_space(6.0);
 
                 let wide = ui.available_width() > 820.0;
                 if wide {
@@ -232,6 +234,33 @@ impl DashboardPage {
                 .color(p.text_weak),
             );
         });
+    }
+}
+
+fn tip_of_the_day(ui: &mut Ui, ctx: &mut AppContext) {
+    let p = ctx.palette;
+    let catalog = ctx.catalog.clone();
+    let today = chrono::Local::now().date_naive();
+    let Some((guide, tip)) = catalog.tip_of_the_day(today) else {
+        return;
+    };
+    let mut open = false;
+    widgets::card(ui, &p, |ui| {
+        ui.horizontal_wrapped(|ui| {
+            ui.label(RichText::new("💡").size(18.0));
+            ui.label(
+                RichText::new(t("dashboard.tip_of_the_day"))
+                    .strong()
+                    .color(p.accent),
+            );
+            ui.label(RichText::new(tip).color(p.text));
+        });
+        if ui.link(tf("dashboard.tip_from", &guide.title)).clicked() {
+            open = true;
+        }
+    });
+    if open {
+        ctx.navigate(Route::Companion, Some(Focus::GameGuide(guide.id.clone())));
     }
 }
 

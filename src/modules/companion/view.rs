@@ -9,7 +9,7 @@ use crate::app::AppContext;
 use crate::app::context::Focus;
 use crate::app::task::{Pending, take_result};
 use crate::i18n::{t, tf};
-use crate::models::{Catalog, NewsItem, Weapon, WeaponCategory};
+use crate::models::{Catalog, GuideCategory, NewsItem, SourceLink, Weapon, WeaponCategory};
 use crate::theme::Palette;
 use crate::ui::widgets;
 use crate::utils::format;
@@ -18,6 +18,7 @@ use crate::utils::format;
 enum Tab {
     #[default]
     Weapons,
+    Guides,
     Maps,
     Wolves,
     Characters,
@@ -28,8 +29,9 @@ enum Tab {
 }
 
 impl Tab {
-    const ALL: [Self; 8] = [
+    const ALL: [Self; 9] = [
         Self::Weapons,
+        Self::Guides,
         Self::Maps,
         Self::Wolves,
         Self::Characters,
@@ -42,6 +44,7 @@ impl Tab {
     const fn i18n_key(self) -> &'static str {
         match self {
             Self::Weapons => "companion.tab.weapons",
+            Self::Guides => "companion.tab.guides",
             Self::Maps => "companion.tab.maps",
             Self::Wolves => "companion.tab.wolves",
             Self::Characters => "companion.tab.characters",
@@ -70,6 +73,9 @@ pub struct CompanionPage {
     selected_wolf: Option<String>,
     selected_character: Option<String>,
     selected_mode: Option<String>,
+    selected_guide: Option<String>,
+    guide_query: String,
+    guide_category: Option<GuideCategory>,
     warnings_dismissed: bool,
 }
 
@@ -101,6 +107,12 @@ impl CompanionPage {
             Focus::Events => self.tab = Tab::Events,
             Focus::PatchNotes => self.tab = Tab::PatchNotes,
             Focus::News => self.tab = Tab::News,
+            Focus::GameGuide(id) => {
+                self.tab = Tab::Guides;
+                self.selected_guide = Some(id.clone());
+                self.guide_query.clear();
+                self.guide_category = None;
+            }
             Focus::Guide(_) => {}
         }
     }
@@ -182,6 +194,7 @@ impl CompanionPage {
             Tab::Wolves => self.wolves_tab(ui, &p, &catalog),
             Tab::Characters => self.characters_tab(ui, &p, &catalog),
             Tab::Modes => self.modes_tab(ui, &p, &catalog),
+            Tab::Guides => self.guides_tab(ui, &p, &catalog),
             Tab::News => news_tab(ui, ctx),
             Tab::Events => events_tab(ui, &p, &catalog),
             Tab::PatchNotes => patch_notes_tab(ui, &p, &catalog),
@@ -413,46 +426,54 @@ impl CompanionPage {
             .iter()
             .map(|m| (m.id.as_str(), m.name.as_str()))
             .collect();
-        master_detail(ui, p, "maps", &items, &mut self.selected_map, |ui, id| {
-            let Some(m) = catalog.map(id) else { return };
-            widgets::card(ui, p, |ui| {
-                ui.label(RichText::new(&m.name).size(22.0).strong().color(p.text));
-                ui.label(RichText::new(&m.description).color(p.text_weak));
-            });
-            ui.add_space(6.0);
-            ui.columns(2, |cols| {
-                list_card(
-                    &mut cols[0],
-                    p,
-                    "🚩",
-                    t("map.spawn_points"),
-                    &m.spawn_points,
-                );
-                list_card(
-                    &mut cols[1],
-                    p,
-                    "🎯",
-                    t("map.sniper_zones"),
-                    &m.sniper_zones,
-                );
-            });
-            ui.columns(2, |cols| {
-                list_card(
-                    &mut cols[0],
-                    p,
-                    "⚔",
-                    t("map.close_combat"),
-                    &m.close_combat_zones,
-                );
-                let names: Vec<String> = m
-                    .recommended_weapons
-                    .iter()
-                    .filter_map(|id| catalog.weapon(id).map(|w| w.name.clone()))
-                    .collect();
-                list_card(&mut cols[1], p, "🔫", t("map.recommended_weapons"), &names);
-            });
-            list_card(ui, p, "💡", t("map.tips"), &m.tips);
-        });
+        master_detail(
+            ui,
+            p,
+            "maps",
+            220.0,
+            &items,
+            &mut self.selected_map,
+            |ui, id| {
+                let Some(m) = catalog.map(id) else { return };
+                widgets::card(ui, p, |ui| {
+                    ui.label(RichText::new(&m.name).size(22.0).strong().color(p.text));
+                    ui.label(RichText::new(&m.description).color(p.text_weak));
+                });
+                ui.add_space(6.0);
+                ui.columns(2, |cols| {
+                    list_card(
+                        &mut cols[0],
+                        p,
+                        "🚩",
+                        t("map.spawn_points"),
+                        &m.spawn_points,
+                    );
+                    list_card(
+                        &mut cols[1],
+                        p,
+                        "🎯",
+                        t("map.sniper_zones"),
+                        &m.sniper_zones,
+                    );
+                });
+                ui.columns(2, |cols| {
+                    list_card(
+                        &mut cols[0],
+                        p,
+                        "⚔",
+                        t("map.close_combat"),
+                        &m.close_combat_zones,
+                    );
+                    let names: Vec<String> = m
+                        .recommended_weapons
+                        .iter()
+                        .filter_map(|id| catalog.weapon(id).map(|w| w.name.clone()))
+                        .collect();
+                    list_card(&mut cols[1], p, "🔫", t("map.recommended_weapons"), &names);
+                });
+                list_card(ui, p, "💡", t("map.tips"), &m.tips);
+            },
+        );
     }
 
     fn wolves_tab(&mut self, ui: &mut Ui, p: &Palette, catalog: &Catalog) {
@@ -465,6 +486,7 @@ impl CompanionPage {
             ui,
             p,
             "wolves",
+            220.0,
             &items,
             &mut self.selected_wolf,
             |ui, id| {
@@ -484,8 +506,27 @@ impl CompanionPage {
                                 .color(p.text_weak),
                         );
                     }
+                    ui.add_space(6.0);
+                    ui.horizontal_wrapped(|ui| {
+                        ui.spacing_mut().item_spacing.x = 28.0;
+                        let num =
+                            |v: Option<u16>| v.map_or_else(|| "—".to_owned(), |v| v.to_string());
+                        widgets::stat_tile(ui, p, t("wolf.hp"), &num(w.hp), Some(p.accent));
+                        widgets::stat_tile(ui, p, t("wolf.reserve_hp"), &num(w.reserve_hp), None);
+                        let sp = match w.sp_cost {
+                            Some(0) => t("wolf.free").to_owned(),
+                            other => num(other),
+                        };
+                        widgets::stat_tile(ui, p, t("wolf.sp_cost"), &sp, None);
+                    });
                 });
                 ui.add_space(6.0);
+                if !w.ability.is_empty() {
+                    widgets::titled_card(ui, p, "✨", t("wolf.ability"), |ui| {
+                        ui.label(RichText::new(&w.ability).color(p.text));
+                    });
+                    ui.add_space(4.0);
+                }
                 list_card(ui, p, "⭐", t("wolf.traits"), &w.traits);
                 ui.columns(2, |cols| {
                     list_card(&mut cols[0], p, "✔", t("common.advantages"), &w.advantages);
@@ -497,6 +538,7 @@ impl CompanionPage {
                         &w.disadvantages,
                     );
                 });
+                sources_card(ui, p, &w.sources);
             },
         );
     }
@@ -511,6 +553,7 @@ impl CompanionPage {
             ui,
             p,
             "characters",
+            220.0,
             &items,
             &mut self.selected_character,
             |ui, id| {
@@ -538,32 +581,154 @@ impl CompanionPage {
             .iter()
             .map(|m| (m.id.as_str(), m.name.as_str()))
             .collect();
-        master_detail(ui, p, "modes", &items, &mut self.selected_mode, |ui, id| {
-            let Some(m) = catalog.modes.iter().find(|m| m.id == id) else {
-                return;
-            };
-            widgets::card(ui, p, |ui| {
-                ui.label(RichText::new(&m.name).size(22.0).strong().color(p.text));
-                ui.label(
-                    RichText::new(format!(
-                        "🏆 {}: {}",
-                        t("mode.win_condition"),
-                        m.win_condition
-                    ))
-                    .color(p.text_weak),
-                );
-            });
-            ui.add_space(6.0);
-            list_card(ui, p, "📜", t("mode.rules"), &m.rules);
-            list_card(ui, p, "💡", t("mode.tactics"), &m.tactics);
-            let names: Vec<String> = m
-                .recommended_equipment
-                .iter()
-                .filter_map(|id| catalog.weapon(id).map(|w| w.name.clone()))
-                .collect();
-            list_card(ui, p, "🎒", t("mode.equipment"), &names);
-        });
+        master_detail(
+            ui,
+            p,
+            "modes",
+            220.0,
+            &items,
+            &mut self.selected_mode,
+            |ui, id| {
+                let Some(m) = catalog.modes.iter().find(|m| m.id == id) else {
+                    return;
+                };
+                widgets::card(ui, p, |ui| {
+                    ui.label(RichText::new(&m.name).size(22.0).strong().color(p.text));
+                    ui.label(
+                        RichText::new(format!(
+                            "🏆 {}: {}",
+                            t("mode.win_condition"),
+                            m.win_condition
+                        ))
+                        .color(p.text_weak),
+                    );
+                });
+                ui.add_space(6.0);
+                list_card(ui, p, "📜", t("mode.rules"), &m.rules);
+                list_card(ui, p, "💡", t("mode.tactics"), &m.tactics);
+                let names: Vec<String> = m
+                    .recommended_equipment
+                    .iter()
+                    .filter_map(|id| catalog.weapon(id).map(|w| w.name.clone()))
+                    .collect();
+                if !names.is_empty() {
+                    list_card(ui, p, "🎒", t("mode.equipment"), &names);
+                }
+                sources_card(ui, p, &m.sources);
+            },
+        );
     }
+
+    // -- Guides --------------------------------------------------------------
+
+    fn guides_tab(&mut self, ui: &mut Ui, p: &Palette, catalog: &Catalog) {
+        ui.horizontal_wrapped(|ui| {
+            ui.add(
+                egui::TextEdit::singleline(&mut self.guide_query)
+                    .hint_text(t("guides.search"))
+                    .desired_width(220.0),
+            );
+            if widgets::chip(ui, p, t("common.all"), self.guide_category.is_none()).clicked() {
+                self.guide_category = None;
+            }
+            for cat in GuideCategory::ALL {
+                if !catalog.guides.iter().any(|g| g.category == cat) {
+                    continue;
+                }
+                let selected = self.guide_category == Some(cat);
+                let label = format!("{} {}", cat.icon(), t(cat.i18n_key()));
+                if widgets::chip(ui, p, &label, selected).clicked() {
+                    self.guide_category = if selected { None } else { Some(cat) };
+                }
+            }
+        });
+        ui.add_space(6.0);
+        let visible =
+            filter::filter_guides(&catalog.guides, self.guide_category, &self.guide_query);
+        if visible.is_empty() {
+            widgets::empty_state(ui, p, "📚", t("common.no_results"));
+            return;
+        }
+        let items: Vec<(&str, &str)> = visible
+            .iter()
+            .map(|g| (g.id.as_str(), g.title.as_str()))
+            .collect();
+        master_detail(
+            ui,
+            p,
+            "guides",
+            300.0,
+            &items,
+            &mut self.selected_guide,
+            |ui, id| {
+                let Some(g) = catalog.guide(id) else { return };
+                widgets::card(ui, p, |ui| {
+                    ui.horizontal(|ui| {
+                        ui.label(RichText::new(g.category.icon()).size(26.0));
+                        ui.vertical(|ui| {
+                            ui.label(RichText::new(&g.title).size(20.0).strong().color(p.text));
+                            ui.horizontal_wrapped(|ui| {
+                                widgets::badge(
+                                    ui,
+                                    t(g.category.i18n_key()),
+                                    p.accent,
+                                    p.accent_soft,
+                                );
+                                ui.label(
+                                    RichText::new(tf(
+                                        "guides.updated",
+                                        g.updated.format("%d.%m.%Y"),
+                                    ))
+                                    .small()
+                                    .color(p.text_weak),
+                                );
+                            });
+                        });
+                    });
+                    ui.add_space(4.0);
+                    ui.label(RichText::new(&g.summary).color(p.text_weak));
+                });
+                ui.add_space(6.0);
+                for section in &g.sections {
+                    list_card(ui, p, "›", &section.heading, &section.points);
+                }
+                sources_card(ui, p, &g.sources);
+            },
+        );
+    }
+}
+
+/// Lists where a piece of information comes from, with clickable links.
+fn sources_card(ui: &mut Ui, p: &Palette, sources: &[SourceLink]) {
+    if sources.is_empty() {
+        return;
+    }
+    widgets::titled_card(ui, p, "🔗", t("guides.sources"), |ui| {
+        for s in sources {
+            ui.horizontal_wrapped(|ui| {
+                let resp = ui
+                    .add(
+                        egui::Label::new(RichText::new(&s.title).color(p.accent))
+                            .sense(egui::Sense::click()),
+                    )
+                    .on_hover_cursor(egui::CursorIcon::PointingHand)
+                    .on_hover_text(&s.url);
+                if resp.clicked() {
+                    ui.ctx().open_url(egui::OpenUrl::new_tab(&s.url));
+                }
+                if !s.date.is_empty() {
+                    ui.label(RichText::new(&s.date).small().color(p.text_weak));
+                }
+            });
+        }
+        ui.add_space(2.0);
+        ui.label(
+            RichText::new(t("guides.sources_note"))
+                .small()
+                .color(p.text_weak),
+        );
+    });
+    ui.add_space(4.0);
 }
 
 fn weapon_row(
@@ -682,6 +847,7 @@ fn master_detail(
     ui: &mut Ui,
     p: &Palette,
     id: &str,
+    list_width: f32,
     items: &[(&str, &str)],
     selected: &mut Option<String>,
     detail: impl FnOnce(&mut Ui, &str),
@@ -699,7 +865,7 @@ fn master_detail(
     let height = ui.available_height();
     ui.horizontal_top(|ui| {
         ui.allocate_ui_with_layout(
-            Vec2::new(220.0, height),
+            Vec2::new(list_width, height),
             Layout::top_down(Align::Min),
             |ui| {
                 ScrollArea::vertical()

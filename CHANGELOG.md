@@ -6,6 +6,24 @@ sürümleme [SemVer](https://semver.org/lang/tr/) kurallarını izler.
 ## [Yayımlanmadı]
 
 ### Eklendi
+- **Rehberler:** Companion'a yeni "Rehberler" sekmesi. Beş rehber var:
+  yeni başlayanlar, kurt seçimi, insan/keskin nişancı taktikleri, lag ve
+  performans çözümleri, hesap güvenliği ve ban sebepleri. Joygame forumu
+  (resmi duyurular dahil) ve topluluk kaynaklarından kendi cümlelerimizle
+  özetlendi; her rehberin altında tarihli kaynak bağlantıları var.
+  Rehberler aranabilir ve kategoriye göre filtrelenebilir.
+- **Günün İpucu:** Dashboard'da her gün rehberlerden farklı bir ipucu.
+- **Gerçek kurt verileri:** dokuz kurdun can, yedek can (YP), SP maliyeti ve
+  özel yetenekleri; örnek veriler yerine birden çok kaynakta tutarlı
+  değerler.
+- **Gerçek oyun modları:** İşgal, Yıkım, S2 Yıkımı, Uyku Modu, Kurt Avı,
+  Ölüm Oyunu ve Bıçak Modu; kurallar, kazanma şartı ve taktikler.
+- Kurt, mod ve rehber sayfalarında "Kaynaklar" kartı.
+
+### Düzeltildi
+- Uzun liste başlıkları artık komşu panele taşmıyor; "…" ile kısaltılıp
+  tam metin ipucunda gösteriliyor.
+
 - Windows sürümü: gömülü uygulama ikonu ve sürüm bilgisi (`build.rs`),
   pencere/görev çubuğu ikonu, Linux'tan MinGW ile çapraz derleme desteği ve
   etiketlerde Windows zip paketi üreten `Release` iş akışı.

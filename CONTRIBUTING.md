@@ -42,9 +42,22 @@ WOLFTEAM_NEXUS_HOME=/tmp/nexus-dev cargo run
 
 ## Katalog verisine katkı
 
-Silah, harita, kurt, karakter, mod, etkinlik ve yama notları
-`assets/data/*.json` dosyalarındadır. Şu anki değerler **örnek veridir**;
-oyunla karşılaştırıp düzeltmek en değerli katkılardan biridir.
+Silah, harita, kurt, karakter, mod, etkinlik, yama notu ve rehberler
+`assets/data/*.json` dosyalarındadır. Silah, harita, karakter ve etkinlik
+değerleri hâlâ **örnek veridir**; oyunla karşılaştırıp düzeltmek en değerli
+katkılardan biridir.
+
+### Rehber eklerken
+
+- Rehberler `assets/data/guides.json` içindedir. Her rehberin en az bir
+  kaynağı olmalı (`sources`); testler kaynaksız rehberi ve geçersiz
+  bağlantıları reddeder.
+- Kaynak metni **kopyalamayın**; bilgiyi kendi cümlelerinizle özetleyin ve
+  kaynağın bağlantısını ve tarihini ekleyin.
+- Hile, hesap paylaşımı veya bilinmeyen sitelerden dosya indirmeyi öneren
+  içerik eklemeyin.
+- Kural listesi gibi tavsiye olmayan bölümleri `"reference": true` ile
+  işaretleyin; bunlar "Günün İpucu"nda gösterilmez.
 
 1. İlgili JSON dosyasını düzenle (şema için `src/models/catalog.rs`).
 2. Doğruladığın dosyada `meta.verified` değerini `true` yap ve `meta.note`

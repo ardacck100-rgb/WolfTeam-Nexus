@@ -169,6 +169,7 @@ pub fn nav_item(
 ) -> Response {
     let size = Vec2::new(ui.available_width(), 38.0);
     let (rect, response) = ui.allocate_exact_size(size, Sense::click());
+    let mut truncated = false;
     let anim_time = if animate { 0.12 } else { 0.0 };
     let hover_t =
         ui.ctx()
@@ -203,15 +204,26 @@ pub fn nav_item(
             egui::FontId::proportional(16.0),
             icon_color,
         );
-        painter.text(
-            egui::pos2(x + 28.0, rect.center().y),
-            egui::Align2::LEFT_CENTER,
-            label,
+        // Long labels are cut with an ellipsis instead of overflowing into
+        // neighbouring panels; the full text is shown as a tooltip.
+        let max_width = (rect.right() - (x + 28.0)).max(10.0);
+        let mut job = egui::text::LayoutJob::simple_singleline(
+            label.to_owned(),
             egui::FontId::proportional(14.5),
             text_color,
         );
+        job.wrap = egui::text::TextWrapping::truncate_at_width(max_width);
+        let galley = painter.layout_job(job);
+        truncated = galley.elided;
+        let pos = egui::pos2(x + 28.0, rect.center().y - galley.size().y / 2.0);
+        painter.galley(pos, galley, text_color);
     }
-    response.on_hover_cursor(egui::CursorIcon::PointingHand)
+    let response = response.on_hover_cursor(egui::CursorIcon::PointingHand);
+    if truncated {
+        response.on_hover_text(label)
+    } else {
+        response
+    }
 }
 
 /// A selectable chip (filter toggle).

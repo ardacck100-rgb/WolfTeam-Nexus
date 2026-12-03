@@ -1,73 +1,392 @@
 {
   "meta": {
     "verified": false,
-    "revision": 1,
-    "note": "Örnek veri: değerler topluluk tarafından oyunla karşılaştırılıp doğrulanmayı bekliyor. Düzeltmek için assets/data altındaki JSON dosyalarını güncelleyin veya veri klasörünüzdeki catalog/ dizinine kendi dosyanızı koyun."
+    "revision": 2,
+    "note": "Topluluk kaynaklarından derlendi (Aralık 2026). Can/YP değerleri birden fazla kaynakta tutarlı; SP maliyetleri kaynaklar arasında farklılık gösterebilir ve oyun güncellemeleriyle değişmiş olabilir."
   },
   "items": [
     {
-      "id": "hunter",
-      "name": "Avcı Kurt",
+      "id": "normal",
+      "name": "Normal Kurt",
+      "hp": 200,
+      "reserve_hp": 99,
+      "sp_cost": 0,
+      "ability": "Özel yetenek yok.",
       "traits": [
-        "Dengeli hız",
-        "Orta dayanıklılık"
+        "Herkese açık başlangıç kurdu",
+        "Dengeli hız ve güç"
       ],
       "advantages": [
-        "Her haritaya uyum",
-        "Öğrenmesi kolay"
+        "Ücretsiz",
+        "Kurt mekaniğini öğrenmek için ideal"
       ],
       "disadvantages": [
-        "Belirgin bir üstünlüğü yok"
+        "Özel yeteneği olmadığı için diğer kurtların gerisinde kalır"
       ],
-      "playstyle": "Dengeli / çok yönlü"
+      "playstyle": "Dengeli / öğrenme",
+      "sources": [
+        {
+          "title": "Wolfteam Kurt Rehberi 2025 — serverlar.com.tr",
+          "url": "https://www.serverlar.com.tr/konu/wolfteam-kurt-isimleri-ve-ozellikleri-2025-guncel-rehber.1658/",
+          "date": "26.04.2025"
+        },
+        {
+          "title": "Wolfteam Kurt İsimleri ve Özellikleri — webesinti.com",
+          "url": "https://webesinti.com/wolfteam-kurt-isimleri-ozellikleri/",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam Kurtları ve Tüm Özellikleri — bilimsel.net",
+          "url": "https://bilimsel.net/wolfteam-kurtlari/",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam Kurt ve Kurt Özellikleri — wolfteamgenelfrm (blog)",
+          "url": "http://wolfteamgenelfrm.blogspot.com/2013/07/wolfteam-kurt-ve-kurt-ozellikleri.html",
+          "date": "07.2013"
+        }
+      ]
     },
     {
-      "id": "tank",
-      "name": "Zırhlı Kurt",
+      "id": "strong",
+      "name": "Güçlü Kurt",
+      "hp": 260,
+      "reserve_hp": 99,
+      "sp_cost": 250,
+      "ability": "Özel yetenek yok; saldırıları normal kurttan güçlü.",
+      "traits": [
+        "Normal kurttan yüksek can",
+        "Normal hareket hızı"
+      ],
+      "advantages": [
+        "Ucuz ve dayanıklı",
+        "Yeni başlayanlar için önerilen ilk satın alma"
+      ],
+      "disadvantages": [
+        "Özel yeteneği yok"
+      ],
+      "playstyle": "Ön saf / agresif",
+      "sources": [
+        {
+          "title": "Wolfteam Kurt Rehberi 2025 — serverlar.com.tr",
+          "url": "https://www.serverlar.com.tr/konu/wolfteam-kurt-isimleri-ve-ozellikleri-2025-guncel-rehber.1658/",
+          "date": "26.04.2025"
+        },
+        {
+          "title": "Wolfteam Kurt İsimleri ve Özellikleri — webesinti.com",
+          "url": "https://webesinti.com/wolfteam-kurt-isimleri-ozellikleri/",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam Kurtları ve Tüm Özellikleri — bilimsel.net",
+          "url": "https://bilimsel.net/wolfteam-kurtlari/",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam Kurt ve Kurt Özellikleri — wolfteamgenelfrm (blog)",
+          "url": "http://wolfteamgenelfrm.blogspot.com/2013/07/wolfteam-kurt-ve-kurt-ozellikleri.html",
+          "date": "07.2013"
+        }
+      ]
+    },
+    {
+      "id": "guardian",
+      "name": "Gardiyan Kurt",
+      "hp": 850,
+      "reserve_hp": 150,
+      "sp_cost": 850,
+      "ability": "Sağ tık ile koruyucu kalkan: standart silah mermileri işlemez, diğer silahların hasarı yaklaşık yarıya iner.",
+      "traits": [
+        "Oyunun en dayanıklı kurdu",
+        "Yavaş hareket eder",
+        "Bazı kaynaklarda Muhafız ya da Ateş Kurt olarak geçer"
+      ],
+      "advantages": [
+        "Çok yüksek can",
+        "Kalkanla dar geçitleri ve noktaları tutabilir"
+      ],
+      "disadvantages": [
+        "Yavaş ve büyük, kolay hedef olur",
+        "Yüksek SP maliyeti"
+      ],
+      "playstyle": "Savunma / nokta tutma",
+      "sources": [
+        {
+          "title": "Wolfteam Kurt Rehberi 2025 — serverlar.com.tr",
+          "url": "https://www.serverlar.com.tr/konu/wolfteam-kurt-isimleri-ve-ozellikleri-2025-guncel-rehber.1658/",
+          "date": "26.04.2025"
+        },
+        {
+          "title": "Wolfteam Kurt İsimleri ve Özellikleri — webesinti.com",
+          "url": "https://webesinti.com/wolfteam-kurt-isimleri-ozellikleri/",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam Kurtları ve Tüm Özellikleri — bilimsel.net",
+          "url": "https://bilimsel.net/wolfteam-kurtlari/",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam Kurt ve Kurt Özellikleri — wolfteamgenelfrm (blog)",
+          "url": "http://wolfteamgenelfrm.blogspot.com/2013/07/wolfteam-kurt-ve-kurt-ozellikleri.html",
+          "date": "07.2013"
+        }
+      ]
+    },
+    {
+      "id": "ghost",
+      "name": "Hayalet Kurt",
+      "hp": 200,
+      "reserve_hp": 99,
+      "sp_cost": 500,
+      "ability": "Hareketsiz durduğunda tamamen görünmez olur; zıplayıp sağ tıkladığında havada dönerek güçlü bir saldırı yapar.",
+      "traits": [
+        "Hızlı",
+        "Hareket edince görünür hâle gelir"
+      ],
+      "advantages": [
+        "Pusu ve sürpriz saldırı için çok etkili"
+      ],
+      "disadvantages": [
+        "Düşük can",
+        "Hareket ettiği an fark edilir"
+      ],
+      "playstyle": "Pusu / sızma",
+      "sources": [
+        {
+          "title": "Wolfteam Kurt Rehberi 2025 — serverlar.com.tr",
+          "url": "https://www.serverlar.com.tr/konu/wolfteam-kurt-isimleri-ve-ozellikleri-2025-guncel-rehber.1658/",
+          "date": "26.04.2025"
+        },
+        {
+          "title": "Wolfteam Kurt İsimleri ve Özellikleri — webesinti.com",
+          "url": "https://webesinti.com/wolfteam-kurt-isimleri-ozellikleri/",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam Kurtları ve Tüm Özellikleri — bilimsel.net",
+          "url": "https://bilimsel.net/wolfteam-kurtlari/",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam Kurt ve Kurt Özellikleri — wolfteamgenelfrm (blog)",
+          "url": "http://wolfteamgenelfrm.blogspot.com/2013/07/wolfteam-kurt-ve-kurt-ozellikleri.html",
+          "date": "07.2013"
+        }
+      ]
+    },
+    {
+      "id": "ghost2",
+      "name": "Hayalet Kurt-2",
+      "hp": 200,
+      "reserve_hp": 99,
+      "sp_cost": 750,
+      "ability": "Hareket hâlindeyken de yarı saydam kalır; ilk Hayalet Kurt'tan daha güçlü saldırır.",
+      "traits": [
+        "Koşarken bile zor fark edilir",
+        "Bazı kaynaklar SP maliyetini 500 olarak verir"
+      ],
+      "advantages": [
+        "Uzaktan görülmesi zor",
+        "Geniş haritalarda etkili"
+      ],
+      "disadvantages": [
+        "Yakından dikkatli oyuncular fark edebilir",
+        "Yüksek SP maliyeti"
+      ],
+      "playstyle": "Hareketli pusu",
+      "sources": [
+        {
+          "title": "Wolfteam Kurt Rehberi 2025 — serverlar.com.tr",
+          "url": "https://www.serverlar.com.tr/konu/wolfteam-kurt-isimleri-ve-ozellikleri-2025-guncel-rehber.1658/",
+          "date": "26.04.2025"
+        },
+        {
+          "title": "Wolfteam Kurt İsimleri ve Özellikleri — webesinti.com",
+          "url": "https://webesinti.com/wolfteam-kurt-isimleri-ozellikleri/",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam Kurtları ve Tüm Özellikleri — bilimsel.net",
+          "url": "https://bilimsel.net/wolfteam-kurtlari/",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam Kurt ve Kurt Özellikleri — wolfteamgenelfrm (blog)",
+          "url": "http://wolfteamgenelfrm.blogspot.com/2013/07/wolfteam-kurt-ve-kurt-ozellikleri.html",
+          "date": "07.2013"
+        }
+      ]
+    },
+    {
+      "id": "clever",
+      "name": "Zeki Kurt",
+      "hp": 160,
+      "reserve_hp": 299,
+      "sp_cost": 200,
+      "ability": "Saldırdığı ya da öldürdüğü rakiplerden YP emer (YP en fazla 299'a çıkar); zıplayıp sağ tıklayınca takla atarak saldırır.",
+      "traits": [
+        "En hızlı kurtlardan biri",
+        "Küçük gövde",
+        "YP değeri öldürdükçe artar (en fazla 299)"
+      ],
+      "advantages": [
+        "Çok çevik, vurması zor",
+        "Ucuz"
+      ],
+      "disadvantages": [
+        "Düşük can",
+        "İyi kontrol ve öldürme gerektirir"
+      ],
+      "playstyle": "Çevik / avcı",
+      "sources": [
+        {
+          "title": "Wolfteam Kurt Rehberi 2025 — serverlar.com.tr",
+          "url": "https://www.serverlar.com.tr/konu/wolfteam-kurt-isimleri-ve-ozellikleri-2025-guncel-rehber.1658/",
+          "date": "26.04.2025"
+        },
+        {
+          "title": "Wolfteam Kurt İsimleri ve Özellikleri — webesinti.com",
+          "url": "https://webesinti.com/wolfteam-kurt-isimleri-ozellikleri/",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam Kurtları ve Tüm Özellikleri — bilimsel.net",
+          "url": "https://bilimsel.net/wolfteam-kurtlari/",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam Kurt ve Kurt Özellikleri — wolfteamgenelfrm (blog)",
+          "url": "http://wolfteamgenelfrm.blogspot.com/2013/07/wolfteam-kurt-ve-kurt-ozellikleri.html",
+          "date": "07.2013"
+        }
+      ]
+    },
+    {
+      "id": "savage",
+      "name": "Vahşi Kurt",
+      "hp": 260,
+      "reserve_hp": 150,
+      "sp_cost": 600,
+      "ability": "Sağ tık ile kendini feda eden alan saldırısı yapar; yeteneği kullanan kurt ölür.",
       "traits": [
         "Yüksek can",
-        "Yavaş hareket"
+        "Bazı kaynaklarda Çılgın Kurt olarak geçer"
       ],
       "advantages": [
-        "Hasara dayanıklı",
-        "Hedef bölgeyi tutmakta iyi"
+        "Kalabalık gruplara karşı çoklu öldürme potansiyeli"
       ],
       "disadvantages": [
-        "Yavaş",
-        "Kaçması zor"
+        "Yetenek kullanımı ölümle biter",
+        "Hazırlık süresi tepki gerektirir"
       ],
-      "playstyle": "Ön saflar / bölge savunması"
+      "playstyle": "Grup dağıtma",
+      "sources": [
+        {
+          "title": "Wolfteam Kurt Rehberi 2025 — serverlar.com.tr",
+          "url": "https://www.serverlar.com.tr/konu/wolfteam-kurt-isimleri-ve-ozellikleri-2025-guncel-rehber.1658/",
+          "date": "26.04.2025"
+        },
+        {
+          "title": "Wolfteam Kurt İsimleri ve Özellikleri — webesinti.com",
+          "url": "https://webesinti.com/wolfteam-kurt-isimleri-ozellikleri/",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam Kurtları ve Tüm Özellikleri — bilimsel.net",
+          "url": "https://bilimsel.net/wolfteam-kurtlari/",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam Kurt ve Kurt Özellikleri — wolfteamgenelfrm (blog)",
+          "url": "http://wolfteamgenelfrm.blogspot.com/2013/07/wolfteam-kurt-ve-kurt-ozellikleri.html",
+          "date": "07.2013"
+        }
+      ]
     },
     {
-      "id": "shadow",
-      "name": "Gölge Kurt",
+      "id": "ice",
+      "name": "Buz Kurt",
+      "hp": 200,
+      "reserve_hp": 99,
+      "sp_cost": 750,
+      "ability": "Sağ tık + R ile buz topu atar; isabet ettiği rakibi dondurur veya ciddi şekilde yavaşlatır.",
       "traits": [
-        "Düşük görünürlük",
-        "Hızlı saldırı"
+        "Kontrol odaklı kurt"
       ],
       "advantages": [
-        "Pusu ve arkadan saldırı"
+        "Kaçan rakipleri durdurur",
+        "Takım oyununda çok değerli"
       ],
       "disadvantages": [
-        "Düşük can"
+        "Yeteneğin isabet etmesi gerekir",
+        "Ortalama can"
       ],
-      "playstyle": "Sızma / suikast"
+      "playstyle": "Kontrol / destek",
+      "sources": [
+        {
+          "title": "Wolfteam Kurt Rehberi 2025 — serverlar.com.tr",
+          "url": "https://www.serverlar.com.tr/konu/wolfteam-kurt-isimleri-ve-ozellikleri-2025-guncel-rehber.1658/",
+          "date": "26.04.2025"
+        },
+        {
+          "title": "Wolfteam Kurt İsimleri ve Özellikleri — webesinti.com",
+          "url": "https://webesinti.com/wolfteam-kurt-isimleri-ozellikleri/",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam Kurtları ve Tüm Özellikleri — bilimsel.net",
+          "url": "https://bilimsel.net/wolfteam-kurtlari/",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam Kurt ve Kurt Özellikleri — wolfteamgenelfrm (blog)",
+          "url": "http://wolfteamgenelfrm.blogspot.com/2013/07/wolfteam-kurt-ve-kurt-ozellikleri.html",
+          "date": "07.2013"
+        }
+      ]
     },
     {
-      "id": "swift",
-      "name": "Çevik Kurt",
+      "id": "crazy",
+      "name": "Deli Kurt",
+      "hp": 200,
+      "reserve_hp": 99,
+      "sp_cost": 400,
+      "ability": "Sağ tık + R ile 'Deli Topu' atar; isabet ettiği kurdu ya da insanı kendine çeker.",
       "traits": [
-        "Çok yüksek hız",
-        "Yüksek zıplama"
+        "Rakibi pozisyonundan koparır"
       ],
       "advantages": [
-        "Hızlı rotasyon",
-        "Keskin nişancıları rahatsız etme"
+        "Siperdeki veya kaçan rakipleri yakalar",
+        "Orta seviye SP maliyeti"
       ],
       "disadvantages": [
-        "Kısa süreli dayanıklılık"
+        "Açık alanlarda etkisi azalır",
+        "Kullanımı pratik ister"
       ],
-      "playstyle": "Agresif / hareketli"
+      "playstyle": "Taktik / yakalama",
+      "sources": [
+        {
+          "title": "Wolfteam Kurt Rehberi 2025 — serverlar.com.tr",
+          "url": "https://www.serverlar.com.tr/konu/wolfteam-kurt-isimleri-ve-ozellikleri-2025-guncel-rehber.1658/",
+          "date": "26.04.2025"
+        },
+        {
+          "title": "Wolfteam Kurt İsimleri ve Özellikleri — webesinti.com",
+          "url": "https://webesinti.com/wolfteam-kurt-isimleri-ozellikleri/",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam Kurtları ve Tüm Özellikleri — bilimsel.net",
+          "url": "https://bilimsel.net/wolfteam-kurtlari/",
+          "date": ""
+        },
+        {
+          "title": "Wolfteam Kurt ve Kurt Özellikleri — wolfteamgenelfrm (blog)",
+          "url": "http://wolfteamgenelfrm.blogspot.com/2013/07/wolfteam-kurt-ve-kurt-ozellikleri.html",
+          "date": "07.2013"
+        }
+      ]
     }
   ]
 }

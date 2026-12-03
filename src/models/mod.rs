@@ -14,8 +14,8 @@ pub mod profile;
 
 pub use aim::{AimModeKind, AimSessionRecord};
 pub use catalog::{
-    Catalog, CatalogMeta, GameEvent, GameMap, GameMode, HumanCharacter, PatchNote, Weapon,
-    WeaponCategory, Wolf,
+    Catalog, CatalogMeta, GameEvent, GameGuide, GameMap, GameMode, GuideCategory, GuideSection,
+    HumanCharacter, PatchNote, SourceLink, Weapon, WeaponCategory, Wolf,
 };
 pub use goal::{Goal, GoalKind};
 pub use guide::{Guide, GuideKind};
